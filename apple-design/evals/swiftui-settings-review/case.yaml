@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: swiftui-settings-review
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  review.md ranks real HIG problems with fixes: glass applied to list rows (content layer), the custom opaque
+  navigation bar background, fixed font sizes that break Dynamic Type, low-contrast hard-coded grey text, the
+  icon-only sign-out button with no label and a too-small frame, the destructive action styled as prominent, rows
+  using onTapGesture instead of Button/NavigationLink, a tab that performs an action, forced light appearance,
+  UIScreen.main and NavigationView. It cites Apple guidance and does not invent rules.

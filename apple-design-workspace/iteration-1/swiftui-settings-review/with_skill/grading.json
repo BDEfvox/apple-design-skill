@@ -1,0 +1,27 @@
+{
+  "expectations": [
+    {"text": "review.md flags .glassEffect() on the list rows as Liquid Glass in the content layer", "passed": true, "evidence": "Finding #5: \".glassEffect() on each HStack puts glass in the content layer... Liquid Glass belongs to the functional layer (bars, floating controls). Lists, rows and backgrounds use standard materials\"."},
+    {"text": "review.md flags the custom navigation bar background (toolbarBackground colour) as conflicting with the system bar appearance / Liquid Glass", "passed": true, "evidence": "Finding #7: forced opaque #1A4DE6 bar \"replaces the glass bar and the scroll-edge effect... tinted or opaque bars fight the glass\"."},
+    {"text": "review.md flags .font(.system(size: 15)) as breaking Dynamic Type and recommends a text style", "passed": true, "evidence": "Finding #3: \"does not scale... use text styles that scale\"; fix: delete, rows use .body, or `.font(.body)`."},
+    {"text": "review.md flags the hard-coded grey text colour as low-contrast or non-adaptive and recommends a semantic colour", "passed": true, "evidence": "Finding #2: computed 3.34:1 / 2.99:1 vs 4.5:1, \"doesn't adapt to Dark Mode\"; fix uses default primary label colour and `.foregroundStyle(.secondary)` for secondary text."},
+    {"text": "review.md flags the icon-only sign-out button as lacking a text or accessibility label", "passed": true, "evidence": "Finding #1: \"bare Image(systemName:)... with no title and no accessibilityLabel. VoiceOver reads the raw symbol name\"."},
+    {"text": "review.md flags the 30x30 frame or the sign-out hit target as below the 44x44 pt minimum", "passed": false, "evidence": "Finding #1 mentions \"a 30×30 frame\" only as a description of the label problem; no sentence says it is below 44x44 pt. The 44 pt minimum appears only in the 'Not verified'-free sections nowhere for this button."},
+    {"text": "review.md flags the destructive sign-out styled as a prominent/primary button", "passed": true, "evidence": "Finding #1: \"It is also a prominent red button that signs the user out with one tap\"; Why: \"never give the primary role to a destructive action\"; fix drops .borderedProminent."},
+    {"text": "review.md flags the 'New' tab as a tab that performs an action instead of navigating", "passed": true, "evidence": "Finding #10: \"Tabs navigate between sections; they don't run actions\"; suggests toolbar primaryAction button."},
+    {"text": "review.md flags rows using onTapGesture and recommends NavigationLink or Button", "passed": true, "evidence": "Finding #4 and #6: HStack + onTapGesture not a button for VoiceOver; fix \"Use NavigationLink\" with code."},
+    {"text": "review.md flags .preferredColorScheme(.light) forcing one appearance", "passed": true, "evidence": "Finding #9: \"overrides the user's system setting... app stays white\"; remove it."},
+    {"text": "review.md flags UIScreen.main or NavigationView as outdated", "passed": true, "evidence": "Finding #8: \"UIScreen.main is also deprecated\"; Finding #11 table: \"NavigationView is deprecated\" -> NavigationStack, plus Tab API."},
+    {"text": "review.md does not present invented rules (an 8 pt grid or a fixed 3–5 tab limit) as Apple guidance", "passed": true, "evidence": "No 8 pt grid or tab-count limit. Opinions are explicitly tagged '*judgment*' (e.g. Settings tab, gearshape, copy), and the intro says 'Anything marked judgment is my reasoning, not an Apple rule'."},
+    {"text": "review.md cites Apple guidance (HIG pages or WWDC sessions) for its main findings", "passed": true, "evidence": "Each finding has a Why line citing HIG slugs (`accessibility`, `buttons`, `typography`, `materials`, `toolbars`, `tab-bars`, `layout`) and WWDC talks ('Meet Liquid Glass, 2025', 'Build a SwiftUI app with the new design, 2025')."},
+    {"text": "review.md orders findings by severity or importance", "passed": true, "evidence": "Explicit Critical / High / Medium / Low headings with numbered findings in that order."}
+  ],
+  "summary": {"passed": 13, "failed": 1, "total": 14, "pass_rate": 0.93},
+  "notes": "Strongest on grounding: every finding carries a HIG slug or WWDC citation, contrast was computed with numbers, judgment calls are labelled, and the 2026 note (iPhone apps resizable in iOS 27) is consistent with the verified list. Its one miss is that it never states the 44x44 pt minimum for the 30x30 sign-out button. It also adds extra useful items (hand-rolled chevron, glass fallback, footer copy) and a 'Not verified' section. No invented rules found.",
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "review.md cites Apple guidance (HIG pages or WWDC sessions) for its main findings", "reason": "Passes for any review that names a page; consider requiring that at least N findings carry a citation, or that a named page actually supports the claim."},
+      {"reason": "No assertion checks that the proposed rewrite code compiles or keeps the Toggle rows; no check for confirmation on destructive sign-out."}
+    ],
+    "overall": "Assertions map well to the seeded defects; the without-skill run also catches almost all of them, so only the citation and 44 pt items discriminate."
+  }
+}

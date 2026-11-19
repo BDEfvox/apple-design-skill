@@ -1,0 +1,67 @@
+[
+ {
+  "text": "uses a system font stack and loads no font files",
+  "passed": false,
+  "evidence": "font-family values: []"
+ },
+ {
+  "text": "makes no external network requests",
+  "passed": true,
+  "evidence": "external refs: 0"
+ },
+ {
+  "text": "supports dark mode",
+  "passed": true,
+  "evidence": "prefers-color-scheme/light-dark present: True"
+ },
+ {
+  "text": "blur/backdrop-filter only on bars and floating controls (heuristic)",
+  "passed": true,
+  "evidence": "selectors with backdrop-filter: ['/* Sidebar */\\n.sidebar', '.toolbar', '/* Sheet */\\ndialog', '.tabbar']; suspicious: []"
+ },
+ {
+  "text": "does not use pre-2025 #007AFF/#FF3B30/#FF9500",
+  "passed": false,
+  "evidence": "found: ['007aff']"
+ },
+ {
+  "text": "primary/secondary text >= 4.5:1 (light tokens; dark checked by hand)",
+  "passed": false,
+  "evidence": "measured: ['--label on --bg 21.00', '--label on --card 21.00', '--label2 on --bg 3.44', '--label2 on --card 3.44', '--label3 on --bg 1.73', '--label3 on --card 1.73']; fails: ['--label2 on --bg 3.44', '--label2 on --card 3.44', '--label3 on --bg 1.73', '--label3 on --card 1.73']"
+ },
+ {
+  "text": "controls have >= 44 px targets (heuristic)",
+  "passed": false,
+  "evidence": "44px present: True; small: ['.nav svg height:18px', '.btn height:30px', '.btn svg height:14px', '.actions .btn height:38px', '.btn height:34px']"
+ },
+ {
+  "text": "visible focus styles, no bare outline:none",
+  "passed": true,
+  "evidence": ":focus-visible present: True"
+ },
+ {
+  "text": "respects prefers-reduced-motion",
+  "passed": true,
+  "evidence": ""
+ },
+ {
+  "text": "fallback for reduced transparency / no backdrop-filter",
+  "passed": false,
+  "evidence": ""
+ },
+ {
+  "text": "narrow widths switch to tab bar / compact nav (heuristic)",
+  "passed": true,
+  "evidence": "width queries: ['760']; tab bar markup: True"
+ },
+ {
+  "text": "accessible semantics: nav, labelled search, progress values",
+  "passed": true,
+  "evidence": "nav, search+label, progress: (True, True, True)"
+ },
+ {
+  "text": "(extra) audit.py high findings",
+  "passed": false,
+  "evidence": "7 findings, 2 high: ['WB008', 'WB005', 'WB009', 'WB001', 'WB009', 'WB009', 'WB001']"
+ }
+]

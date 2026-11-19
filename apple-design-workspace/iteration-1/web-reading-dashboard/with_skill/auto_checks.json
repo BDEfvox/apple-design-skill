@@ -1,0 +1,67 @@
+[
+ {
+  "text": "uses a system font stack and loads no font files",
+  "passed": false,
+  "evidence": "font-family values: []"
+ },
+ {
+  "text": "makes no external network requests",
+  "passed": true,
+  "evidence": "external refs: 0"
+ },
+ {
+  "text": "supports dark mode",
+  "passed": true,
+  "evidence": "prefers-color-scheme/light-dark present: True"
+ },
+ {
+  "text": "blur/backdrop-filter only on bars and floating controls (heuristic)",
+  "passed": true,
+  "evidence": "selectors with backdrop-filter: ['/* Glass: functional layer only (sidebar', '.search input', '.sidebar', '.btn-add', '.glass,.search input,.sidebar,.btn-add']; suspicious: []"
+ },
+ {
+  "text": "does not use pre-2025 #007AFF/#FF3B30/#FF9500",
+  "passed": true,
+  "evidence": "found: []"
+ },
+ {
+  "text": "primary/secondary text >= 4.5:1 (light tokens; dark checked by hand)",
+  "passed": false,
+  "evidence": "measured: []; fails: []"
+ },
+ {
+  "text": "controls have >= 44 px targets (heuristic)",
+  "passed": false,
+  "evidence": "44px present: True; small: ['.tab svg height:22px']"
+ },
+ {
+  "text": "visible focus styles, no bare outline:none",
+  "passed": true,
+  "evidence": ":focus-visible present: True"
+ },
+ {
+  "text": "respects prefers-reduced-motion",
+  "passed": true,
+  "evidence": ""
+ },
+ {
+  "text": "fallback for reduced transparency / no backdrop-filter",
+  "passed": true,
+  "evidence": ""
+ },
+ {
+  "text": "narrow widths switch to tab bar / compact nav (heuristic)",
+  "passed": true,
+  "evidence": "width queries: ['820', '819', '820']; tab bar markup: True"
+ },
+ {
+  "text": "accessible semantics: nav, labelled search, progress values",
+  "passed": true,
+  "evidence": "nav, search+label, progress: (True, True, True)"
+ },
+ {
+  "text": "(extra) audit.py high findings",
+  "passed": true,
+  "evidence": "0 findings, 0 high: []"
+ }
+]

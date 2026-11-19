@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Apple-style web reference</title>
+<!-- Living reference for the apple-design skill: the visual target to compare your output against.
+     Built only from apple-tokens.css (same folder). No external requests. Icons are simple original line drawings,
+     not SF Symbols. Component CSS below is [judgment]: web equivalents, not Apple's pixel values. -->
+<link rel="stylesheet" href="apple-tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.icon{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.secondary{color:var(--secondary-label)}
+h1,h2,h3,p{margin:0}
+
+/* ---- App shell: sidebar when wide, floating glass tab bar when narrow ---- */
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100dvh;background:var(--grouped-background)}
+.sidebar{display:none}
+.main{min-width:0;padding:0 max(var(--margin-regular),var(--safe-right)) calc(96px + var(--safe-bottom)) max(var(--margin-regular),var(--safe-left))}
+.content{max-width:44rem;margin-inline:auto}
+.tabbar{position:fixed;inset:auto max(var(--space-4),var(--safe-right)) max(var(--space-2),var(--safe-bottom)) max(var(--space-4),var(--safe-left));
+  z-index:10;display:flex;justify-content:space-around;padding:var(--space-1);max-width:30rem;margin-inline:auto;--glass-radius:var(--radius-capsule)}
+.tab,.side-item{display:flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);border:0;background:none;text-decoration:none;color:var(--label);cursor:pointer}
+.tab{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px;border-radius:var(--radius-capsule);color:var(--secondary-label);font-size:var(--text-caption2-size);line-height:1.1;font-weight:500}
+.tab[aria-current=page]{color:var(--tint-text);background:var(--fill)}
+@media (min-width:820px){
+  .app{grid-template-columns:276px minmax(0,1fr)}
+  .tabbar{display:none}
+  .main{padding-bottom:var(--space-10)}
+  /* Liquid Glass era: the sidebar floats inset in the functional layer (HIG sidebars); content scrolls beside it. */
+  .sidebar{display:flex;flex-direction:column;gap:var(--space-1);position:sticky;top:var(--space-3);
+    height:calc(100dvh - 2 * var(--space-3));margin:var(--space-3) 0 var(--space-3) var(--space-3);
+    padding:var(--space-4) var(--space-3);--glass-radius:var(--radius-xl);--glass-blur:30px}
+  .side-item{padding:0 var(--space-3);border-radius:var(--radius-md);font-size:var(--text-body-size)}
+  .side-item[aria-current=page]{background:var(--fill);font-weight:600}
+  .side-item .icon{color:var(--tint)}
+}
+@media (hover:hover) and (pointer:fine){.side-item:hover,.tab:hover{background:var(--tertiary-fill)}}
+
+/* ---- Toolbar: glass is the functional layer; content scrolls beneath ---- */
+.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
+  padding:calc(var(--safe-top) + var(--space-2)) 0 var(--space-3);
+  background:linear-gradient(var(--grouped-background) 55%,transparent)}
+.bar-group{display:flex;gap:2px;padding:2px}
+.icon-btn{display:grid;place-items:center;width:var(--target-min);height:var(--target-min);border:0;border-radius:var(--radius-capsule);background:none;cursor:pointer;color:var(--label)}
+@media (hover:hover) and (pointer:fine){.icon-btn:hover{background:var(--tertiary-fill)}}
+.large-title{padding:var(--space-2) 0 var(--space-4)}
+section{margin-block:var(--space-7)}
+.section-title{margin:0 var(--space-4) var(--space-2);color:var(--secondary-label);font-size:var(--text-footnote-size);font-weight:600;letter-spacing:.02em}
+.footer-note{margin:var(--space-2) var(--space-4) 0;color:var(--secondary-label)}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--target-min);padding:0 var(--space-5);
+  border:0;border-radius:var(--radius-capsule);font-size:var(--text-body-size);font-weight:600;cursor:pointer;
+  transition:transform var(--duration-quick) var(--ease-spring-snappy),filter var(--duration-quick)}
+.btn:active{transform:scale(.97)}
+.btn-prominent{background:var(--tint-fill);color:var(--on-tint)}
+.btn-tinted{background:color-mix(in srgb,var(--tint) 8%,var(--background));color:var(--tint-text)}
+.btn-bordered{background:var(--fill);color:var(--label)}
+.btn-plain{background:none;color:var(--tint-text);padding:0 var(--space-3)}
+.btn-destructive{background:color-mix(in srgb,var(--system-red) 8%,var(--background));color:var(--destructive)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(.96)}.btn-prominent:hover{filter:brightness(1.08)}}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+
+/* ---- Inset-grouped list: one surface, hairlines, no per-row cards ---- */
+.list{list-style:none;margin:0;padding:0;background:var(--secondary-grouped-background);border-radius:var(--radius-md);overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:var(--space-3);min-height:var(--target-min);padding:var(--space-2) var(--space-4);
+  width:100%;border:0;background:none;text-align:start;color:var(--label);text-decoration:none;cursor:pointer}
+.list>li:not(:last-child)>.row::after{content:"";position:absolute;inset:auto 0 0 56px;height:1px;background:var(--separator);transform:scaleY(.5);transform-origin:bottom}
+.row .label{flex:1;min-width:0}
+.row .value{color:var(--secondary-label)}
+.row .chev{width:.9rem;height:.9rem;stroke-width:2.25;color:var(--tertiary-label)}
+.tile{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--system-gray);color:#fff;flex:none}
+.tile .icon{width:1.1rem;height:1.1rem}
+@media (hover:hover) and (pointer:fine){a.row:hover,button.row:hover{background:var(--tertiary-fill)}}
+.switch{position:relative;flex:none;width:51px;height:31px;padding:0;border:0;border-radius:var(--radius-capsule);background:var(--secondary-fill);cursor:pointer;
+  transition:background var(--duration-quick)}
+.switch::before{content:"";position:absolute;inset:2px auto 2px 2px;width:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);
+  transition:transform var(--duration-base) var(--ease-spring-bouncy)}
+.switch[aria-checked=true]{background:var(--system-green)}
+.switch[aria-checked=true]::before{transform:translateX(20px)}
+.switch-hit{position:relative}
+.switch-hit::after{content:"";position:absolute;inset:-7px -4px} /* 31px visual, 45px hit area */
+
+/* ---- Segmented control (radiogroup of real radios) ---- */
+.segmented{display:inline-flex;padding:2px;border-radius:var(--radius-capsule);background:var(--secondary-fill)}
+.segmented label{position:relative;display:grid;place-items:center;min-width:var(--target-min);min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-capsule);
+  font-size:var(--text-subhead-size);font-weight:500;cursor:pointer}
+.segmented input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.segmented label:has(:checked){background:var(--background);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:600}
+.segmented label:has(:focus-visible){outline:var(--focus-ring);outline-offset:2px}
+
+/* ---- Search field ---- */
+.search{display:flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);padding:0 var(--space-4);border-radius:var(--radius-capsule);background:var(--tertiary-fill);color:var(--secondary-label)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--label)}
+.search:has(:focus-visible){outline:var(--focus-ring);outline-offset:2px}
+
+/* ---- Dialogs ---- */
+dialog{border:0;padding:0;color:var(--label);background:var(--secondary-grouped-background);box-shadow:0 20px 60px rgba(0,0,0,.35);max-width:none}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog[open]{animation:pop var(--duration-base) var(--ease-spring-smooth)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.sheet{width:min(36rem,100%);margin:auto auto 0;border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:var(--space-2) var(--space-5) calc(var(--space-6) + var(--safe-bottom))}
+@media (min-width:820px){.sheet{margin:auto;border-radius:var(--radius-xl);padding-bottom:var(--space-6)}}
+.grabber{width:36px;height:5px;margin:0 auto var(--space-4);border-radius:var(--radius-capsule);background:var(--system-gray3)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)}
+.alert{width:min(17.5rem,calc(100% - 2*var(--space-6)));border-radius:var(--radius-lg);padding:var(--space-5);text-align:center}
+.alert p{margin-top:var(--space-1);color:var(--secondary-label)}
+.alert .btn-row{flex-direction:column;margin-top:var(--space-5)}
+.alert .btn{width:100%}
+
+/* ---- Empty state, specimens, swatches ---- */
+.empty{display:grid;justify-items:center;gap:var(--space-3);padding:var(--space-9) var(--space-5);text-align:center;background:var(--secondary-grouped-background);border-radius:var(--radius-md)}
+.empty > .icon{width:3rem;height:3rem;color:var(--tertiary-label);stroke-width:1.25}
+.btn .icon{width:1.2em;height:1.2em;stroke-width:2}
+.empty p{max-width:24rem;color:var(--secondary-label)}
+.specimen{display:grid;gap:var(--space-3);padding:var(--space-4);background:var(--secondary-grouped-background);border-radius:var(--radius-md)}
+.spec-row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+.spec-row .meta{font:var(--text-caption1-size)/1 var(--font-mono);color:var(--secondary-label)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:var(--space-3)}
+.swatch{overflow:hidden;border-radius:var(--radius-md);background:var(--secondary-grouped-background);font-size:var(--text-footnote-size)}
+.swatch i{display:block;height:44px}
+.swatch span{display:block;padding:var(--space-2) var(--space-3);line-height:1.3}
+.contrast{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.contrast .specimen p{font-size:var(--text-subhead-size)}
+.demo-link{color:var(--tint)}      /* fails 4.5:1 as text, on purpose */
+.demo-link-ok{color:var(--tint-text)}
+
+/* ---- Materials and glass over colourful media (the only place glass belongs besides bars) ---- */
+.stage{position:relative;overflow:hidden;min-height:15rem;padding:var(--space-5);border-radius:var(--radius-lg);display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:flex-start;align-content:flex-start;
+  background:radial-gradient(circle at 18% 25%,#ffd60a 0 14%,transparent 15%),radial-gradient(circle at 80% 30%,#ff375f 0 18%,transparent 19%),radial-gradient(circle at 55% 85%,#30d158 0 20%,transparent 21%),
+  linear-gradient(135deg,#0a84ff,#bf5af2 55%,#ff9f0a)}
+.stage.bright{background:radial-gradient(circle at 25% 30%,#fff 0 22%,transparent 23%),radial-gradient(circle at 75% 70%,#ffe08a 0 25%,transparent 26%),linear-gradient(135deg,#f5f5f7,#fff3c4)}
+.stage .pill{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);padding:0 var(--space-5);font-weight:600}
+.stage .clear-label{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.stage-label{margin:var(--space-5) var(--space-4) var(--space-2)}
+.material-demo{flex:1 1 9rem;padding:var(--space-4);border-radius:var(--radius-md);font-size:var(--text-footnote-size)}
+.theme-bar{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.btn,.switch,.switch::before{transition:none}.btn:active{transform:none}dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<!-- Icon sprite: simple original line drawings. For real apps use one open icon family with matching stroke (see web.md). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a.5.5 0 01-.5.5H15v-5H9v5H4.5a.5.5 0 01-.5-.5z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0117 0M6.5 13a8 8 0 0111 0M9.5 16.3a4 4 0 015 0M12 19.5h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></symbol>
+  <symbol id="i-tray" viewBox="0 0 24 24"><path d="M3.5 13l2.5-8h12l2.5 8v6h-17zM3.5 13H9a3 3 0 006 0h5.5"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <nav class="sidebar glass" aria-label="Sidebar">
+    <h2 class="text-title3" style="padding:var(--space-3) var(--space-3) var(--space-2)">Reference</h2>
+    <a class="side-item" href="#settings" aria-current="page"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
+    <a class="side-item" href="#controls"><svg class="icon"><use href="#i-list"/></svg>Controls</a>
+    <a class="side-item" href="#type"><svg class="icon"><use href="#i-search"/></svg>Type &amp; colour</a>
+    <a class="side-item" href="#glass"><svg class="icon"><use href="#i-moon"/></svg>Materials &amp; glass</a>
+  </nav>
+
+  <div class="main">
+    <header class="toolbar" role="banner">
+      <div class="bar-group glass" role="group" aria-label="Navigation">
+        <button class="icon-btn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <button class="icon-btn" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button>
+      </div>
+      <!-- exactly one prominent action per view -->
+      <button class="btn btn-prominent" id="open-sheet" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New</button>
+    </header>
+
+    <main class="content" id="settings">
+      <h1 class="text-large-title large-title">Settings</h1>
+
+      <section aria-labelledby="h-general">
+        <h2 class="section-title" id="h-general">GENERAL</h2>
+        <ul class="list">
+          <li><a class="row" href="#settings"><span class="tile" style="background:var(--system-blue)"><svg class="icon"><use href="#i-wifi"/></svg></span><span class="label">Network</span><span class="value">Home Wi-Fi</span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><a class="row" href="#settings"><span class="tile" style="background:var(--system-red)"><svg class="icon"><use href="#i-bell"/></svg></span><span class="label">Notifications</span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><div class="row" style="cursor:default"><span class="tile" style="background:var(--system-indigo)"><svg class="icon"><use href="#i-moon"/></svg></span><span class="label" id="lbl-focus">Do Not Disturb</span>
+            <span class="switch-hit"><button class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-focus"></button></span></div></li>
+        </ul>
+        <p class="text-footnote footer-note">Rows are at least 44 px tall; the hairline starts after the icon tile, like a text-aligned separator.</p>
+      </section>
+
+      <section id="controls" aria-labelledby="h-controls">
+        <h2 class="section-title" id="h-controls">CONTROLS</h2>
+        <div class="specimen" style="gap:var(--space-5)">
+          <div class="theme-bar">
+            <span class="text-subhead secondary" id="lbl-theme">Appearance</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="lbl-theme" id="theme">
+              <label><input type="radio" name="theme" value="auto" checked>Auto</label>
+              <label><input type="radio" name="theme" value="light">Light</label>
+              <label><input type="radio" name="theme" value="dark">Dark</label>
+            </div>
+          </div>
+          <div class="btn-row" aria-label="Button styles" role="group">
+            <button class="btn btn-prominent">Prominent</button>
+            <button class="btn btn-tinted">Tinted</button>
+            <button class="btn btn-bordered">Bordered</button>
+            <button class="btn btn-plain">Plain</button>
+            <button class="btn btn-destructive" id="open-alert" aria-haspopup="dialog">Delete…</button>
+            <button class="btn btn-bordered" disabled>Disabled</button>
+          </div>
+          <form class="search" role="search" onsubmit="return false">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="sr" for="q">Search</label>
+            <input id="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+          </form>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-empty">
+        <h2 class="section-title" id="h-empty">EMPTY STATE</h2>
+        <div class="empty">
+          <svg class="icon" aria-hidden="true"><use href="#i-tray"/></svg>
+          <h3 class="text-title2">No Items Yet</h3>
+          <p class="text-body">Items you add show up here. Say what to do next, in one short sentence.</p>
+          <button class="btn btn-tinted"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add Item</button>
+        </div>
+      </section>
+
+      <section id="type" aria-labelledby="h-type">
+        <h2 class="section-title" id="h-type">TYPE SCALE (iOS Large, 1 pt = 1 px)</h2>
+        <div class="specimen" id="specimen">
+          <label class="text-subhead secondary" style="display:flex;gap:var(--space-2);align-items:center;min-height:var(--target-min)"><input type="checkbox" id="mac-density" style="width:1.25rem;height:1.25rem">macOS density (body 13 px)</label>
+          <div class="spec-row"><span class="text-large-title">Large Title</span><span class="meta">34/41 · 400</span></div>
+          <div class="spec-row"><span class="text-title1">Title 1</span><span class="meta">28/34 · 400</span></div>
+          <div class="spec-row"><span class="text-title2">Title 2</span><span class="meta">22/28 · 400</span></div>
+          <div class="spec-row"><span class="text-title3">Title 3</span><span class="meta">20/25 · 400</span></div>
+          <div class="spec-row"><span class="text-headline">Headline</span><span class="meta">17/22 · 600</span></div>
+          <div class="spec-row"><span class="text-body">Body, with <span class="tabular">1,234.56</span> tabular figures</span><span class="meta">17/22 · 400</span></div>
+          <div class="spec-row"><span class="text-callout">Callout</span><span class="meta">16/21 · 400</span></div>
+          <div class="spec-row"><span class="text-subhead">Subhead</span><span class="meta">15/20 · 400</span></div>
+          <div class="spec-row"><span class="text-footnote">Footnote</span><span class="meta">13/18 · 400</span></div>
+          <div class="spec-row"><span class="text-caption1">Caption 1</span><span class="meta">12/16 · 400</span></div>
+          <div class="spec-row"><span class="text-caption2">Caption 2</span><span class="meta">11/13 · 400</span></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-colour">
+        <h2 class="section-title" id="h-colour">COLOUR</h2>
+        <div class="swatches">
+          <div class="swatch"><i style="background:var(--system-blue)"></i><span>system blue<br>#0088FF / #0091FF</span></div>
+          <div class="swatch"><i style="background:var(--system-red)"></i><span>system red<br>#FF383C / #FF4245</span></div>
+          <div class="swatch"><i style="background:var(--system-orange)"></i><span>system orange<br>#FF8D28 / #FF9230</span></div>
+          <div class="swatch"><i style="background:var(--system-green)"></i><span>system green<br>#34C759 / #30D158</span></div>
+          <div class="swatch"><i style="background:var(--system-indigo)"></i><span>system indigo<br>#6155F5 / #6D7CFF</span></div>
+          <div class="swatch"><i style="background:var(--system-gray)"></i><span>system gray<br>#8E8E93 / #8E8E93</span></div>
+          <div class="swatch"><i style="background:var(--system-gray6);border-bottom:1px solid var(--separator)"></i><span>gray 6<br>#F2F2F7 / #1C1C1E</span></div>
+          <div class="swatch"><i style="background:var(--tint-fill)"></i><span>tint-fill<br>white on it: 4.81:1</span></div>
+        </div>
+        <h3 class="section-title" style="margin-top:var(--space-5)">TINT VS TINT-TEXT (measured with scripts/contrast.py)</h3>
+        <div class="contrast">
+          <div class="specimen"><p class="demo-link">--tint as text: Learn more</p><p class="secondary">Light: #0088FF = 3.52:1 on white, 3.15:1 on gray 6. Fails 4.5:1. Use for icons, toggles, selection only.</p></div>
+          <div class="specimen"><p class="demo-link-ok">--tint-text as text: Learn more</p><p class="secondary">Light: #1A66E6 = 5.14:1 on white, 4.60:1 on gray 6. Dark: #3AA5FF = 8.01:1 on black, 5.31:1 on #2C2C2E.</p></div>
+          <div class="specimen"><p>--label / --secondary-label / --tertiary-label</p><p class="secondary">Secondary: 6.33:1 white, 5.88:1 gray 6 (UIKit's 0.6 alpha measures 3.44:1 and fails).</p><p style="color:var(--tertiary-label)">Tertiary: 5.02:1 white, 4.72:1 gray 6.</p></div>
+        </div>
+      </section>
+
+      <section id="glass" aria-labelledby="h-glass">
+        <h2 class="section-title" id="h-glass">MATERIALS (content layer) OVER MEDIA</h2>
+        <div class="stage" role="img" aria-label="Colourful gradient used as backdrop">
+          <div class="material-demo material-ultrathin">ultrathin</div><div class="material-demo material-thin">thin</div>
+          <div class="material-demo material-regular">regular</div><div class="material-demo material-thick">thick</div>
+        </div>
+        <h2 class="section-title stage-label">GLASS (functional layer): REGULAR VS CLEAR, WITH AND WITHOUT 35% DIMMING</h2>
+        <div class="stage">
+          <span class="glass pill">Regular glass</span>
+          <span class="glass-clear pill clear-label">Clear, no dimming</span>
+          <div class="glass-dim" style="flex:1 1 100%;display:flex;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md);background:rgba(255,255,255,.0)">
+            <span class="glass-clear pill clear-label">Clear + dim</span><span class="text-footnote clear-label" style="align-self:center">dimming layer sits under the control</span>
+          </div>
+        </div>
+        <div class="stage bright" style="margin-top:var(--space-3)">
+          <span class="glass-clear pill" style="color:#000">Clear on bright: weak</span>
+          <div class="glass-dim" style="flex:1 1 100%;display:flex;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md)">
+            <span class="glass-clear pill clear-label">Clear + 35% dim: legible</span>
+          </div>
+        </div>
+        <p class="text-footnote footer-note">CSS cannot reproduce Liquid Glass lensing; these are approximations for bars and floating controls. Never on cards or list rows (see references/web.md).</p>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabbar glass" aria-label="Sections">
+    <a class="tab" href="#settings" aria-current="page"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
+    <a class="tab" href="#controls"><svg class="icon"><use href="#i-list"/></svg>Controls</a>
+    <a class="tab" href="#type"><svg class="icon"><use href="#i-home"/></svg>Type</a>
+    <a class="tab" href="#glass"><svg class="icon"><use href="#i-moon"/></svg>Glass</a>
+  </nav>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="grabber" aria-hidden="true"></div>
+  <div class="sheet-head"><h2 class="text-title2" id="sheet-title">New Item</h2><button class="btn btn-plain" data-close>Cancel</button></div>
+  <form method="dialog" style="display:grid;gap:var(--space-4)">
+    <ul class="list"><li><label class="row" style="cursor:text"><span class="label secondary" style="flex:none;min-width:5rem">Name</span><input name="n" autocomplete="off" style="flex:1;border:0;background:none;outline:0;min-height:var(--target-min)" placeholder="Required"></label></li></ul>
+    <button class="btn btn-prominent" value="ok">Add</button>
+  </form>
+</dialog>
+
+<dialog class="alert" id="alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-desc">
+  <h2 class="text-headline" id="alert-title">Delete this item?</h2>
+  <p class="text-footnote" id="alert-desc">This can’t be undone.</p>
+  <form method="dialog" class="btn-row">
+    <button class="btn btn-destructive" value="delete">Delete</button>
+    <button class="btn btn-bordered" value="cancel" autofocus>Cancel</button>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.querySelectorAll('input[name=theme]').forEach(function(r){r.addEventListener('change',function(){
+    if(r.value==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',r.value);});});
+  document.querySelectorAll('[role=switch]').forEach(function(s){s.addEventListener('click',function(){
+    s.setAttribute('aria-checked',s.getAttribute('aria-checked')==='true'?'false':'true');});});
+  function wire(btn,dlg){btn.addEventListener('click',function(){dlg.showModal();});}
+  var sheet=document.getElementById('sheet'),alertD=document.getElementById('alert');
+  wire(document.getElementById('open-sheet'),sheet);wire(document.getElementById('open-alert'),alertD);
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close();});});
+  [sheet,alertD].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d&&d===sheet)d.close();});}); /* tap outside closes the sheet, never the alert */
+  document.getElementById('mac-density').addEventListener('change',function(e){
+    var s=document.getElementById('specimen');if(e.target.checked)s.setAttribute('data-density','mac');else s.removeAttribute('data-density');});
+  document.querySelectorAll('.tab,.side-item').forEach(function(a){a.addEventListener('click',function(){
+    document.querySelectorAll('.tab,.side-item').forEach(function(x){x.removeAttribute('aria-current');});
+    document.querySelectorAll('[href="'+a.getAttribute('href')+'"]').forEach(function(x){x.setAttribute('aria-current','page');});});});
+})();
+</script>
+</body>
+</html>

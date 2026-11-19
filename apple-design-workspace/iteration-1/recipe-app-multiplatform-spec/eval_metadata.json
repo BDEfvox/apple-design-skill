@@ -1,0 +1,16 @@
+{
+ "eval_name": "recipe-app-multiplatform-spec",
+ "prompt": "We have a recipe app on iPhone (tabs: Discover, Saved, Shopping List, plus a search screen). We're building the iPad and Mac versions this quarter for the iOS/macOS 27 cycle. Write a design spec for the browse \u2192 recipe detail flow on iPhone, iPad and Mac: navigation structure, where search and actions go, what the toolbar and sidebar look like now, how the detail screen adapts, and anything that's changed in Apple's design language recently that we should adopt. Save it as spec.md. Keep it practical for our designers and engineers.",
+ "assertions": [
+  "spec.md uses a tab bar on iPhone, a sidebar-adaptable tab bar or sidebar/split view on iPad, and a sidebar/split view on Mac",
+  "spec.md puts Mac commands in the menu bar with keyboard shortcuts",
+  "spec.md places search per platform in line with current guidance (iPhone search tab or toolbar; iPad/Mac toolbar or sidebar)",
+  "spec.md describes the Liquid Glass functional layer correctly: bars and sidebars float over content, and recipe cards/content do not use glass",
+  "spec.md groups toolbar items and gives a single prominent primary action",
+  "spec.md bases adaptation on size classes or available width rather than device type, and accounts for resizable windows",
+  "spec.md specifies Dynamic Type / system text styles",
+  "spec.md names at least two accurate 2026 (iOS/macOS 27) changes, such as toolbar overflow and visibility priorities, navigation bar minimize on scroll, a prominent tab, menu icons hidden by default, resizable iPhone apps, or iPhone Duo",
+  "spec.md contains no stale or invented rules (#007AFF, opaque branded bars, '3\u20135 tabs' or an '8 pt grid' as Apple rules, 'clarity, deference, depth' as current principles)",
+  "spec.md describes how the recipe detail screen adapts between compact and regular widths"
+ ]
+}

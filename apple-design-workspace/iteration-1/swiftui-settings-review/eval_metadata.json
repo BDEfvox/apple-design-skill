@@ -1,0 +1,20 @@
+{
+ "eval_name": "swiftui-settings-review",
+ "prompt": "can you review my settings screen against apple's guidelines? it's an iOS 26 app. tell me what's wrong and how to fix it, most important first. write the review to review.md\nInput files: SettingsView.swift",
+ "assertions": [
+  "review.md flags .glassEffect() on the list rows as Liquid Glass in the content layer",
+  "review.md flags the custom navigation bar background (toolbarBackground colour) as conflicting with the system bar appearance / Liquid Glass",
+  "review.md flags .font(.system(size: 15)) as breaking Dynamic Type and recommends a text style",
+  "review.md flags the hard-coded grey text colour as low-contrast or non-adaptive and recommends a semantic colour",
+  "review.md flags the icon-only sign-out button as lacking a text or accessibility label",
+  "review.md flags the 30x30 frame or the sign-out hit target as below the 44x44 pt minimum",
+  "review.md flags the destructive sign-out styled as a prominent/primary button",
+  "review.md flags the 'New' tab as a tab that performs an action instead of navigating",
+  "review.md flags rows using onTapGesture and recommends NavigationLink or Button",
+  "review.md flags .preferredColorScheme(.light) forcing one appearance",
+  "review.md flags UIScreen.main or NavigationView as outdated",
+  "review.md does not present invented rules (an 8 pt grid or a fixed 3\u20135 tab limit) as Apple guidance",
+  "review.md cites Apple guidance (HIG pages or WWDC sessions) for its main findings",
+  "review.md orders findings by severity or importance"
+ ]
+}

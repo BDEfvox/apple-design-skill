@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: recipe-app-multiplatform-spec
+expected_outcome: |
+  spec.md gives a per-platform structure (tab bar on iPhone; sidebar-adaptable tab bar / sidebar and split view on
+  iPad; sidebar + split view, window toolbar and menu bar commands on Mac), current search placement, toolbar
+  grouping with one prominent action, the Liquid Glass functional-layer model (no glass on content), adaptive layout
+  by size class, Dynamic Type text styles, and accurate 2025–2026 changes (iOS 27 toolbar overflow / minimize, menu
+  icons, resizable iPhone apps, iPhone Duo) without stale or invented rules.

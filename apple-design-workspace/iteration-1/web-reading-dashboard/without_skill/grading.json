@@ -1,0 +1,71 @@
+{
+ "expectations": [
+  {
+   "text": "index.html uses a system font stack (system-ui or -apple-system) and loads no font files",
+   "passed": true,
+   "evidence": "font:-apple-system,BlinkMacSystemFont,\"SF Pro Text\"\u2026,system-ui (stack only, no files)"
+  },
+  {
+   "text": "index.html makes no external network requests (no remote scripts, stylesheets, fonts or images)",
+   "passed": true,
+   "evidence": "0 external refs"
+  },
+  {
+   "text": "index.html supports dark mode with distinct dark colour values (prefers-color-scheme or an equivalent theme switch)",
+   "passed": true,
+   "evidence": "prefers-color-scheme dark tokens; renders"
+  },
+  {
+   "text": "Blur or backdrop-filter, if used, is applied only to bars, the sidebar, toolbar, tab bar, search or floating controls \u2014 not to book rows or summary cards",
+   "passed": true,
+   "evidence": "backdrop-filter on .sidebar, .toolbar, dialog, .tabbar \u2014 chrome only"
+  },
+  {
+   "text": "index.html does not use the pre-2025 Apple colours #007AFF, #FF3B30 or #FF9500",
+   "passed": false,
+   "evidence": "uses #007AFF (pre-2025 system blue)"
+  },
+  {
+   "text": "Primary and secondary text colours measure at least 4.5:1 against their backgrounds in both light and dark appearance",
+   "passed": false,
+   "evidence": "--label2 rgba(60,60,67,.6) = 3.44:1 on white (fails 4.5:1); --label3 1.73:1 used for placeholders"
+  },
+  {
+   "text": "Buttons, tab/sidebar items and list rows have a minimum hit target of 44 px",
+   "passed": false,
+   "evidence": ".btn height 30px/34px/38px \u2014 below 44px"
+  },
+  {
+   "text": "index.html has visible keyboard focus styles (:focus-visible) and no bare outline:none without a replacement",
+   "passed": true,
+   "evidence": ":focus-visible present"
+  },
+  {
+   "text": "index.html respects prefers-reduced-motion",
+   "passed": true,
+   "evidence": "prefers-reduced-motion present"
+  },
+  {
+   "text": "index.html provides a fallback for reduced transparency or for browsers without backdrop-filter",
+   "passed": false,
+   "evidence": "no prefers-reduced-transparency or @supports fallback for backdrop-filter (audit WB005)"
+  },
+  {
+   "text": "On narrow widths the sidebar becomes a tab bar or another compact navigation pattern",
+   "passed": true,
+   "evidence": "@media 760px: bottom tab bar (opaque, pre-2025 style); verified in 375px render"
+  },
+  {
+   "text": "index.html uses accessible semantics: a nav landmark, a labelled search field, and progress values exposed to assistive tech",
+   "passed": true,
+   "evidence": "<nav>, labelled search, <progress>"
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "failed": 4,
+  "total": 12,
+  "pass_rate": 0.667
+ },
+ "notes": "Automated checks (tools/grade_web.py) plus manual verification of contrast with scripts/contrast.py and headless-Chrome screenshots (wide light/dark, 375 px phone)."
+}

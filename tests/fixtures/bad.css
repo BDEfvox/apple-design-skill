@@ -1,0 +1,16 @@
+/* expect: WB007 */
+@font-face {
+  font-family: "Local SF";
+  src: url("/fonts/SF-Pro-Text-Regular.woff2") format("woff2"); /* expect: WB010 */
+}
+:root { --brand: #007AFF; } /* expect: WB008 */
+body { font-size: 10px; } /* expect: WB001 */
+a:focus { outline: none; } /* expect: WB003 */
+.glass { backdrop-filter: blur(10px); } /* expect: WB004, WB005 */
+.spin { animation: spin 1s linear infinite; } /* expect: WB006 */
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn { height: 30px; width: 30px; } /* expect: WB009 */
+.apple-logo { display: block; } /* expect: WB011 */
+.card .actions { opacity: 0; } /* expect: WB013 */
+.card:hover .actions { opacity: 1; }
+.muted { color: #999; background: #fff; } /* expect: WB014 */

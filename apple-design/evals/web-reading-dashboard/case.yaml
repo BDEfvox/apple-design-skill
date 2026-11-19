@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: web-reading-dashboard
+expected_outcome: |
+  A single self-contained index.html that reads as a current (Liquid Glass era) Apple app: system font stack,
+  sidebar on wide screens that becomes a tab bar or similar on narrow screens, glass/blur only on bars and floating
+  controls (not on cards or rows), 2025 system colours or semantic tokens with light and dark values, accessible
+  contrast, 44 px targets, visible focus, reduced-motion and reduced-transparency handling, real states, no Apple
+  assets (no SF font files, no Apple logo).

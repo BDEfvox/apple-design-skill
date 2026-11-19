@@ -1,0 +1,202 @@
+== apple-design/references/accessibility-inclusion.md
+    119  AccessibilityNotification                     → UIAccessibility.Notification, NSAccessibility.Notification, UIAccessibilityIdentification
+== apple-design/references/color.md
+    267  UIWhitePointAdaptivityStyle                   
+== apple-design/references/components-actions-presentation.md
+     91  UIButtonConfiguration                         → UIButton.Configuration, UIButton.Configuration.Size, ButtonStyleConfiguration
+    173  menuForEvent                                  → menuFont
+    407  QLPreviewSceneActivationConfiguration         → UIWindowScene.ActivationConfiguration
+    439  UIPageControl.InteractionState                → interactionState
+== apple-design/references/components-input-content-status.md
+    128  TVDigitEntryViewController                    
+    292  TVLockupView                                  
+    292  TVLockupHeaderFooterView                      
+    292  TVCardView                                    
+    292  TVCaptionButtonView                           
+    292  TVMonogramContentView                         
+    292  TVPosterView                                  
+    328  WKImageAnimatable                             
+    336  WKWebView                                     → WebView
+    433  HKActivityRingView                            
+== apple-design/references/icons-symbols-imagery.md
+     48  UIImage.SymbolScale                           → chartSymbolScale
+     48  SymbolConfiguration                           → symbolConfiguration
+     48  NSImage.SymbolConfiguration                   → symbolConfiguration
+     49  SymbolConfiguration(font:                     → symbolConfiguration
+     50  withBaselineOffsetFromBottom                  → lastBaselineOffsetFromBottom, baselineOffsetFromBottom
+    119  isActive:                                     → isActive, isActivated
+== apple-design/references/inputs.md
+    249  GCControllerElement                           
+    249  GCRequiresControllerUserInteraction           
+    311  WKCrownDelegate                               
+    362  AVCaptureControl                              
+    362  localizedValueFormat                          
+    362  prominentValues                               
+    362  LockedCameraCapture                           → cameraCapture
+== apple-design/references/layout.md
+    114  NSPrefersDisplaySafeAreaCompatibilityMode     
+    154  isAutorotating                                
+== apple-design/references/liquid-glass.md
+    113  ScrollEdgeElementContainerInteraction         → UIScrollEdgeElementContainerInteraction
+    139  NSViewCornerConfiguration?                    → NSViewCornerConfiguration, UICornerConfiguration, cornerConfiguration
+    302  UIButtonConfiguration                         → UIButton.Configuration, UIButton.Configuration.Size, ButtonStyleConfiguration
+    304  NSViewCornerConfiguration?                    → NSViewCornerConfiguration, UICornerConfiguration, cornerConfiguration
+    305  ScrollEdgeElementContainerInteraction         → UIScrollEdgeElementContainerInteraction
+    307  automaticallyActivateSearch                   → automaticallyActivatesSearch
+    308  toolbarMinimizeBehavior                       → tabBarMinimizeBehavior, toolbarMinimizationBehavior, TabBarMinimizeBehavior
+    308  barMinimizationBehavior                       → toolbarMinimizationBehavior, ToolbarMinimizationBehavior, UIBarMinimizationBehavior
+    308  barMinimizationSafeAreaAdjustment             → toolbarMinimizationSafeAreaAdjustment, ToolbarMinimizationSafeAreaAdjustment, UIBarMinimizationSafeAreaAdjustment
+    312  BlendingMode                                  → blendingMode
+    313  TrackConfiguration                            → trackConfiguration
+== apple-design/references/motion-haptics.md
+     51  UIScrollView.DecelerationRate                 → decelerationRate
+    128  navigationTransitionStyle                     → navigationTransition, NavigationTransition, AnyNavigationTransition
+    133  isAppearing                                   → viewIsAppearing
+    133  didAppear                                     
+    155  isActive:                                     → isActive, isActivated
+    206  WKHapticType                                  
+    223  AudioCustom                                   → audioCustom
+    223  ParameterValue                                → parameterValue
+    234  MPVolumeView                                  
+    248  notifyOthersOnDeactivation                    
+    248  shouldResume                                  
+== apple-design/references/navigation-structure.md
+    110  UITabBarController.MinimizeBehavior           → windowMinimizeBehavior, tabBarMinimizeBehavior, TabBarMinimizeBehavior
+    157  NSSplitView.DividerStyle                      → dividerStyle
+== apple-design/references/patterns.md
+     79  CLLocationButton                              → LocationButton
+    147  isSecureDigitEntry                            → isSecureTextEntry
+    176  UserDefaults                                  
+    196  UndoManager                                   → undoManager
+    205  LABiometryType                                
+    220  kSecUseUserIndependentKeychain                
+    235  CSImportExtension                             → ASImportableExtension
+    247  accessibilityDragSourceDescriptors            → accessibilityChartDescriptor
+    247  accessibilityDropPointDescriptors             → accessibilityChartDescriptor, accessibilityDropPoint
+    304  TimeInterval                                  → timeInterval
+    304  .ignoresDisplayFrequency                      → IgnoresDisplayFrequency
+    305  .userPerformedAction                          
+    305  .maxDisplayCount                              → MaxDisplayCount
+    308  .showAllTips                                  
+    308  .hideAllTips                                  
+    347  INSendMessageIntent                           
+    347  UNNotificationContentProviding                
+    347  UNNotificationInterruptionLevel               
+    397  SWHighlightEvent                              
+    411  MPVolumeView                                  
+    412  AVAudioSession.Category                       → category
+    425  notifyOthersOnDeactivation                    
+    426  shouldResume                                  
+    439  resizeAspectFill                              
+    439  resizeAspect                                  
+    440  externalMetadata                              
+    442  silenceSecondaryAudioHintNotification         
+== apple-design/references/platforms/ios-ipados.md
+     39  UITabBarController.MinimizeBehavior           → windowMinimizeBehavior, tabBarMinimizeBehavior, TabBarMinimizeBehavior
+     62  toolbarMinimizeBehavior                       → tabBarMinimizeBehavior, toolbarMinimizationBehavior, TabBarMinimizeBehavior
+     62  barMinimizationBehavior                       → toolbarMinimizationBehavior, ToolbarMinimizationBehavior, UIBarMinimizationBehavior
+    135  UIWindowScene.ActivationInteraction           
+    135  QLPreviewSceneActivationConfiguration         → UIWindowScene.ActivationConfiguration
+    138  UIRequiresFullscreen                          
+== apple-design/references/platforms/iphone-duo.md
+     71  reservedRegion                                → ReservedRegion
+     71  reservedRegion                                → ReservedRegion
+    186  reservedRegion                                → ReservedRegion
+== apple-design/references/platforms/macos.md
+     35  NSPrefersDisplaySafeAreaCompatibilityMode     
+     89  NSSplitView.DividerStyle                      → dividerStyle
+    103  menuForEvent                                  → menuFont
+    153  NSViewCornerConfiguration?                    → NSViewCornerConfiguration, UICornerConfiguration, cornerConfiguration
+== apple-design/references/platforms/tvos.md
+    141  kSecUseUserIndependentKeychain                
+== apple-design/references/platforms/visionos.md
+    126  SceneReconstructionProvider                   
+    222  SpatialTemplatePreference                     
+    222  SystemCoordinator                             
+    222  isSpatial                                     → spatial
+    222  isNearbyWithLocalParticipant                  
+== apple-design/references/platforms/watchos.md
+     49  WKCrownDelegate                               
+    115  WKHapticType                                  
+    115  WKInterfaceImage                              
+    115  WKImageAnimatable                             
+    135  RelevanceKit                                  
+    144  WKInterfaceMap                                
+== apple-design/references/swiftui.md
+     42  automaticallyActivateSearch                   → automaticallyActivatesSearch
+     62  toolbarMinimizeBehavior(.onScrollDown)        → tabBarMinimizeBehavior, toolbarMinimizationBehavior, TabBarMinimizeBehavior
+     62  barMinimizationBehavior                       → toolbarMinimizationBehavior, ToolbarMinimizationBehavior, UIBarMinimizationBehavior
+     62  barMinimizationSafeAreaAdjustment             → toolbarMinimizationSafeAreaAdjustment, ToolbarMinimizationSafeAreaAdjustment, UIBarMinimizationSafeAreaAdjustment
+     78  menuForEvent                                  → menuFont
+     83  Reorderable                                   → reorderable
+     90  UIButtonConfiguration                         → UIButton.Configuration, UIButton.Configuration.Size, ButtonStyleConfiguration
+     92  TrackConfiguration                            → trackConfiguration
+     94  @ScaledMetric(relativeTo:)                    → ScaledMetric
+     95  @Environment(\.dynamicTypeSize)               → Environment, environment, EnvironmentKey
+    104  BlendingMode                                  → blendingMode
+    107  UIButtonConfiguration                         → UIButton.Configuration, UIButton.Configuration.Size, ButtonStyleConfiguration
+    109  ScrollEdgeElementContainerInteraction         → UIScrollEdgeElementContainerInteraction
+    111  NSViewCornerConfiguration?                    → NSViewCornerConfiguration, UICornerConfiguration, cornerConfiguration
+    117  NSImage.SymbolConfiguration                   → symbolConfiguration
+    117  UIImage.symbolScale                           
+    141  windowScene:didUpdateEffectiveGeometry:       
+    142  @Environment(\.displayScale)                  → Environment, environment, EnvironmentKey
+    145  reservedRegion                                → ReservedRegion
+    145  UIView.reservedRegion                         → ReservedRegion
+    346  @ScaledMetric                                 → ScaledMetric
+    381  UIRequiresFullscreen                          
+    408  reservedRegion                                → ReservedRegion
+== apple-design/references/system-experiences.md
+    238  hiddenPreviewsBodyPlaceholder                 
+    265  INSendMessageIntent                           
+    265  UNNotificationContentProviding                
+    275  UNNotificationInterruptionLevel               
+    275  UNNotificationSound                           
+    275  hiddenPreviewsBodyPlaceholder                 
+    275  INSendMessageIntent                           
+    275  UNNotificationContentProviding                
+    295  LockedCameraCapture                           → cameraCapture
+    349  CLKComplicationDataSource                     
+== apple-design/references/talks.md
+    105  toolbarMinimizeBehavior                       → tabBarMinimizeBehavior, toolbarMinimizationBehavior, TabBarMinimizeBehavior
+    109  UIRequiresFullscreen                          
+    139  navigationTransitionStyle                     → navigationTransition, NavigationTransition, AnyNavigationTransition
+    202  reservedRegion                                → ReservedRegion
+== apple-design/references/typography.md
+    239  relativeTo                                    → relative, relativeTime, relativeMove
+== apple-design/references/web.md
+     77  light-dark()                                  
+     81  rgba(60,60,67,.82)                            → rgb
+    116  CanvasText                                    
+    121  feImage                                       → Image, setImage, offImage
+    121  feDisplacementMap                             
+    180  commitStyles()                                
+    180  getComputedStyle                              
+    204  currentColor                                  → currentTitleColor
+    251  'hiddenInset'                                 
+    251  titleBarOverlay                               
+    251  nativeTheme.themeSource                       
+    251  nativeTheme.shouldUseDarkColors               
+    251  hiddenInset                                   
+    252  windowEffects                                 
+    253  CupertinoApp                                  
+    253  CupertinoPageScaffold                         
+    253  CupertinoTabBar                               
+    253  CupertinoSwitch                               
+    253  CupertinoSlidingSegmentedControl              
+    253  showCupertinoDialog                           
+    253  showCupertinoModalPopup                       
+    253  CupertinoColors                               
+    253  CupertinoTheme                                
+    253  MediaQuery.platformBrightness                 
+    253  MediaQuery.textScaler                         → textScale, Text.Scale
+    254  useColorScheme                                → ColorScheme, colorScheme
+    254  Switch                                        → UISwitch, NSSwitch
+    254  ActionSheetIOS                                → ActionSheet, UIActionSheet, actionSheet
+    254  SafeAreaView                                  
+    254  Pressable                                     
+    254  hitSlop                                       
+    266  rgba(60,60,67,.6)                             → rgb
+    269  currentColor                                  → currentTitleColor
+
+178 identifier(s) not found as documented Apple symbols in: swiftui, uikit, appkit, widgetkit, activitykit, avkit, tipkit, appintents, corehaptics, symbols, charts, mapkit, storekit, authenticationservices

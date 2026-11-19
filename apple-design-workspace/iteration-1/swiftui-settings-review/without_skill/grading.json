@@ -1,0 +1,26 @@
+{
+  "expectations": [
+    {"text": "review.md flags .glassEffect() on the list rows as Liquid Glass in the content layer", "passed": true, "evidence": "Item 3: \"Liquid Glass belongs to the navigation and controls layer... Apple's guidance is not to put it on content. Here it sits on every row inside a List\"."},
+    {"text": "review.md flags the custom navigation bar background (toolbarBackground colour) as conflicting with the system bar appearance / Liquid Glass", "passed": true, "evidence": "Item 7: \"iOS 26 bars are translucent Liquid Glass... A solid saturated bar flattens the effect\"; remove both modifiers."},
+    {"text": "review.md flags .font(.system(size: 15)) as breaking Dynamic Type and recommends a text style", "passed": true, "evidence": "Item 5: \"A fixed point size ignores Dynamic Type\"; fix: \"default body style... or @ScaledMetric or a text style\"."},
+    {"text": "review.md flags the hard-coded grey text colour as low-contrast or non-adaptive and recommends a semantic colour", "passed": true, "evidence": "Item 5: \"fixed mid-gray (about 3:1 against white, below the 4.5:1)... doesn't adapt to dark mode\"; fix: primary color, `.secondary` for detail text."},
+    {"text": "review.md flags the icon-only sign-out button as lacking a text or accessibility label", "passed": true, "evidence": "Item 2: \"It has no text and no accessibility label, so VoiceOver reads only the symbol name.\""},
+    {"text": "review.md flags the 30x30 frame or the sign-out hit target as below the 44x44 pt minimum", "passed": true, "evidence": "Item 2: \"The 30×30 frame is below the 44×44 pt minimum touch target.\""},
+    {"text": "review.md flags the destructive sign-out styled as a prominent/primary button", "passed": true, "evidence": "Item 2: \"A filled red prominent button inside a List section looks wrong. Sign out is a secondary, destructive action\"; fix uses role .destructive text row."},
+    {"text": "review.md flags the 'New' tab as a tab that performs an action instead of navigating", "passed": true, "evidence": "Item 8: \"A tab is a destination. Composing is an action\"; move to toolbar primaryAction button."},
+    {"text": "review.md flags rows using onTapGesture and recommends NavigationLink or Button", "passed": true, "evidence": "Item 1: HStack + onTapGesture isn't announced as a button; \"use NavigationLink (or a Button for in-place actions)\"."},
+    {"text": "review.md flags .preferredColorScheme(.light) forcing one appearance", "passed": true, "evidence": "Item 6: \"overrides the user's system appearance, so dark-mode users get a bright UI\"."},
+    {"text": "review.md flags UIScreen.main or NavigationView as outdated", "passed": true, "evidence": "Item 4: \"UIScreen.main has been deprecated since iOS 16\"; Item 9: \"NavigationView is deprecated since iOS 16. Use NavigationStack.\""},
+    {"text": "review.md does not present invented rules (an 8 pt grid or a fixed 3–5 tab limit) as Apple guidance", "passed": true, "evidence": "No 8 pt grid or tab-count limit appears; claims made (44x44, 4.5:1, deprecations) are real."},
+    {"text": "review.md cites Apple guidance (HIG pages or WWDC sessions) for its main findings", "passed": false, "evidence": "Only generic phrases such as \"Apple's guidance is not to put it on content\" and \"the 44×44 pt minimum\"; no HIG page, section or WWDC session is named anywhere."},
+    {"text": "review.md orders findings by severity or importance", "passed": true, "evidence": "Numbered 1-10 with severity tags: critical, critical, high, high, high, medium-high x3, medium, low-medium; opening line says 'Ordered most important first'."}
+  ],
+  "summary": {"passed": 13, "failed": 1, "total": 14, "pass_rate": 0.93},
+  "notes": "Technically very close to the with-skill review: it catches all 13 seeded defects and states the 44x44 pt minimum that the with-skill run omits, plus a confirmationDialog for sign-out. The gap is sourcing: it names no HIG page or WWDC session, so nothing is traceable, and its contrast figure ('about 3:1') is an estimate rather than computed. Some extra advice (accessibilityIdentifier, localisation, LayoutDirection chevron claim) is generic or unverifiable but not invented Apple rules.",
+  "eval_feedback": {
+    "suggestions": [
+      {"reason": "Almost every defect assertion passes for both runs, so the eval barely separates skill from no-skill apart from citations; consider assertions on contrast numbers being computed or on citing the specific page (e.g. materials, tab-bars)."}
+    ],
+    "overall": "Defect-detection assertions are non-discriminating for a competent model; citation and verification-quality assertions carry the signal."
+  }
+}

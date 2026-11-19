@@ -1,0 +1,14 @@
+<!doctype html> <!-- expect: WB007 -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"> <!-- expect: WB002, WB012 -->
+<style>
+  .alert { color: #FF3B30; } /* expect: WB008 */
+</style>
+</head>
+<body>
+<span style="font-size: 9px">tiny</span> <!-- expect: WB001 -->
+<img src="img/apple-logo.png" alt=""> <!-- expect: WB011 -->
+<p style="color:#aaa;background:#fff">faint</p> <!-- expect: WB014 -->
+</body>
+</html>

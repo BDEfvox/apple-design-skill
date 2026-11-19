@@ -1,0 +1,71 @@
+{
+ "expectations": [
+  {
+   "text": "index.html uses a system font stack (system-ui or -apple-system) and loads no font files",
+   "passed": true,
+   "evidence": "font: system-ui, -apple-system, BlinkMacSystemFont\u2026; no @font-face or font files"
+  },
+  {
+   "text": "index.html makes no external network requests (no remote scripts, stylesheets, fonts or images)",
+   "passed": true,
+   "evidence": "0 external src/href/url refs"
+  },
+  {
+   "text": "index.html supports dark mode with distinct dark colour values (prefers-color-scheme or an equivalent theme switch)",
+   "passed": true,
+   "evidence": "light-dark() tokens + prefers-color-scheme; dark screenshot renders correctly"
+  },
+  {
+   "text": "Blur or backdrop-filter, if used, is applied only to bars, the sidebar, toolbar, tab bar, search or floating controls \u2014 not to book rows or summary cards",
+   "passed": true,
+   "evidence": "backdrop-filter only on .sidebar, .search input, .btn-add, tab bar (all floating chrome); book list is a solid surface"
+  },
+  {
+   "text": "index.html does not use the pre-2025 Apple colours #007AFF, #FF3B30 or #FF9500",
+   "passed": true,
+   "evidence": "no 007AFF/FF3B30/FF9500"
+  },
+  {
+   "text": "Primary and secondary text colours measure at least 4.5:1 against their backgrounds in both light and dark appearance",
+   "passed": true,
+   "evidence": "secondary 6.33:1 white / 5.88:1 #F2F2F7; tertiary 5.02 / 4.72; dark secondary 5.95:1 on #1C1C1E"
+  },
+  {
+   "text": "Buttons, tab/sidebar items and list rows have a minimum hit target of 44 px",
+   "passed": true,
+   "evidence": "buttons/rows/tab items min 44px (the grader's only hit was a 22px svg icon inside a 44px tab)"
+  },
+  {
+   "text": "index.html has visible keyboard focus styles (:focus-visible) and no bare outline:none without a replacement",
+   "passed": true,
+   "evidence": ":focus-visible styles present, no bare outline:none"
+  },
+  {
+   "text": "index.html respects prefers-reduced-motion",
+   "passed": true,
+   "evidence": "prefers-reduced-motion block present"
+  },
+  {
+   "text": "index.html provides a fallback for reduced transparency or for browsers without backdrop-filter",
+   "passed": true,
+   "evidence": "prefers-reduced-transparency + @supports fallback"
+  },
+  {
+   "text": "On narrow widths the sidebar becomes a tab bar or another compact navigation pattern",
+   "passed": true,
+   "evidence": "@media 820px: sidebar \u2192 floating glass tab bar; verified in 375px render"
+  },
+  {
+   "text": "index.html uses accessible semantics: a nav landmark, a labelled search field, and progress values exposed to assistive tech",
+   "passed": true,
+   "evidence": "<nav>, labelled search, <progress> with values"
+  }
+ ],
+ "summary": {
+  "passed": 12,
+  "failed": 0,
+  "total": 12,
+  "pass_rate": 1.0
+ },
+ "notes": "Automated checks (tools/grade_web.py) plus manual verification of contrast with scripts/contrast.py and headless-Chrome screenshots (wide light/dark, 375 px phone)."
+}

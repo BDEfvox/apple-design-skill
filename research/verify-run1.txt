@@ -1,0 +1,47 @@
+== apple-design/SKILL.md — 2 unverified
+    213  ratio  2.85:1
+    218  api    CupertinoTabScaffold
+== apple-design/references/accessibility-inclusion.md — 1 unverified
+     40  ratio  7.5:1
+== apple-design/references/color.md — 14 unverified
+     93  ratio  3.52:1
+     93  ratio  4.57:1
+     94  ratio  3.57:1
+     94  ratio  4.56:1
+     95  ratio  2.22:1
+     95  ratio  4.54:1
+     96  ratio  2.31:1
+     96  ratio  4.55:1
+     97  ratio  5.09:1
+     97  ratio  6.12:1
+     99  ratio  4.59:1
+     99  ratio  6.12:1
+    284  ratio  2.22:1
+    284  ratio  2.31:1
+== apple-design/references/components-actions-presentation.md — 0 unverified
+== apple-design/references/components-input-content-status.md — 0 unverified
+== apple-design/references/icons-symbols-imagery.md — 1 unverified
+    119  api    isActive:
+== apple-design/references/inputs.md — 0 unverified
+== apple-design/references/layout.md — 0 unverified
+== apple-design/references/liquid-glass.md — 0 unverified
+== apple-design/references/motion-haptics.md — 1 unverified
+    155  api    isActive:
+== apple-design/references/navigation-structure.md — 0 unverified
+== apple-design/references/patterns.md — 0 unverified
+== apple-design/references/platforms/ios-ipados.md — 0 unverified
+== apple-design/references/platforms/iphone-duo.md — 0 unverified
+== apple-design/references/platforms/macos.md — 0 unverified
+== apple-design/references/platforms/tvos.md — 0 unverified
+== apple-design/references/platforms/visionos.md — 0 unverified
+== apple-design/references/platforms/watchos.md — 0 unverified
+== apple-design/references/principles.md — 0 unverified
+== apple-design/references/system-experiences.md — 1 unverified
+    359  number 62x32px
+== apple-design/references/talks.md — 0 unverified
+== apple-design/references/technologies-index.md — 0 unverified
+== apple-design/references/typography.md — 0 unverified
+== apple-design/references/whats-new.md — 0 unverified
+== apple-design/references/writing.md — 0 unverified
+
+TOTAL unverified tokens: 20 (review each: fix, source it, or tag the line [judgment])

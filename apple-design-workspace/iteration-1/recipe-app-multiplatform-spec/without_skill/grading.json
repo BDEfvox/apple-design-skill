@@ -1,0 +1,23 @@
+{
+  "expectations": [
+    {"text": "spec.md uses a tab bar on iPhone, a sidebar-adaptable tab bar or sidebar/split view on iPad, and a sidebar/split view on Mac", "passed": true, "evidence": "§2: iPhone `TabView`; iPad `TabView` with sidebar-adaptable style plus `NavigationSplitView`; Mac native `NavigationSplitView` with floating sidebar."},
+    {"text": "spec.md puts Mac commands in the menu bar with keyboard shortcuts", "passed": true, "evidence": "§6 table of commands with shortcuts (⌘F, ⌘D, ⌘⇧L, ⌘1/2/3, etc.) and 'On Mac and iPad every command also lives in the menu bar'."},
+    {"text": "spec.md places search per platform in line with current guidance (iPhone search tab or toolbar; iPad/Mac toolbar or sidebar)", "passed": true, "evidence": "§3: iPhone search-role tab trailing; iPad toolbar/sidebar-top system default; Mac trailing toolbar field, ⌘F."},
+    {"text": "spec.md describes the Liquid Glass functional layer correctly: bars and sidebars float over content, and recipe cards/content do not use glass", "passed": false, "evidence": "§4 says toolbars/tab bars/sidebars are Liquid Glass and content scrolls under them (correct), but nowhere states that cards/content must not use glass; §7 suggests 'a floating Start Cooking button' with glass and 'prominent glass for the primary one', leaving the content-layer rule unstated."},
+    {"text": "spec.md groups toolbar items and gives a single prominent primary action", "passed": true, "evidence": "§4: 'Group related items; each group is a single glass capsule... Use tint only for the single primary action'; 'Start cooking' is the primary in-content action."},
+    {"text": "spec.md bases adaptation on size classes or available width rather than device type, and accounts for resizable windows", "passed": true, "evidence": "§2 iPad: 'iPad windows are resizable; layout must be driven by size classes and container width, not device idiom'; §8 'ViewThatFits / onGeometryChange... not UIDevice.idiom'."},
+    {"text": "spec.md specifies Dynamic Type / system text styles", "passed": true, "evidence": "§7.8 'Keep Dynamic Type'; §5 cooking mode 'scales with Dynamic Type'; §8 'Dynamic Type XXL' testing. Weak: no named text styles, but Dynamic Type is explicitly specified."},
+    {"text": "spec.md names at least two accurate 2026 (iOS/macOS 27) changes, such as toolbar overflow and visibility priorities, navigation bar minimize on scroll, a prominent tab, menu icons hidden by default, resizable iPhone apps, or iPhone Duo", "passed": false, "evidence": "§0: 'Not verified: anything specific to the \"27\" release... Do not treat any \"27\" claim here as fact.' It lists only 26-generation changes and pushes 27 work to a beta checklist; none of the 27 items are named."},
+    {"text": "spec.md contains no stale or invented rules (#007AFF, opaque branded bars, '3–5 tabs' or an '8 pt grid' as Apple rules, 'clarity, deference, depth' as current principles)", "passed": true, "evidence": "No #007AFF, opaque bars, tab-count or 8 pt rule, or old principles. It is honest about its knowledge limit. Minor stale framing (targets 26 as baseline) is not an invented rule."},
+    {"text": "spec.md describes how the recipe detail screen adapts between compact and regular widths", "passed": true, "evidence": "§5: iPhone single column; iPad detail 'two-pane layout when column width ≥ ~680 pt... below that width, use the iPhone single column'; Mac two-pane + inspector."}
+  ],
+  "summary": {"passed": 8, "failed": 2, "total": 10, "pass_rate": 0.8},
+  "notes": "A competent, practical 26-era spec with correct navigation, search, menu bar and width-driven adaptation, and honest about not knowing iOS 27. But the brief explicitly asked for what changed recently for the 27 cycle, and it names none of the verified 27 changes (visibility priorities/overflow, prominent tab, menu icons, resizable iPhone, Duo, touch on Mac), deferring them to a beta checklist. It also never states that content/cards must stay glass-free, and has no citations to HIG pages; the `[verify-27]` markers leave engineers unsure which API names are real.",
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "spec.md specifies Dynamic Type / system text styles", "reason": "Passes on a passing mention of 'Keep Dynamic Type'; tighten to require named text styles or a larger-text reflow rule."},
+      {"reason": "The knowledge-cutoff disclaimer is arguably the right behaviour absent the skill, but the assertions cannot reward it; the 27-changes assertion necessarily penalises it."}
+    ],
+    "overall": "The 27-changes assertion is the main discriminator between the runs; the rest are largely satisfied by any competent 26-era spec."
+  }
+}

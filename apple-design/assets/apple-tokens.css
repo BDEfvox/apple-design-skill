@@ -1,0 +1,259 @@
+/* apple-tokens.css — design tokens for web UIs that should feel like a current Apple app (Liquid Glass era).
+   Part of the apple-design skill. Companion docs: references/web.md. Living example: assets/reference.html.
+
+   Tags: [HIG] = value from the HIG snapshot of 19 Nov 2026 · [UIKit] = well-known UIKit value, NOT in the HIG,
+   verify in Apple Design Resources · [judgment] = web convention / author's choice, not Apple's rule.
+
+   How dark mode and contrast work: values use light-dark() (Baseline 2024: Chrome 123, Safari 17.5, Firefox 120)
+   with `color-scheme: light dark`. `prefers-contrast: more` swaps in the increased-contrast column of the HIG table.
+   `:root[data-theme="light"|"dark"]` forces an appearance (set it before first paint to avoid a flash).
+   Older browsers: light-dark() is dropped and the declaration is invalid; ship a plain fallback if you must support them.
+
+   NEVER add @font-face for Apple fonts (SF Pro, SF Mono, New York): the licence forbids shipping them on the web. */
+
+/* ============ 1. Fonts (system stacks only) ============ */
+:root {
+  --font-text: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "PingFang SC", "PingFang TC", "Hiragino Sans", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif;
+  --font-display: var(--font-text); /* system-ui already picks the display optical size when font-optical-sizing is auto */
+  --font-rounded: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: ui-serif, "New York", Charter, Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ============ 2. Type scale ============
+   Source: iOS/iPadOS Dynamic Type "Large (default)" table [HIG typography]. 1 pt = 1 CSS px, written in rem
+   (px / 16) so a user's browser text-size setting scales everything: never set html { font-size } in px.
+   Tracking: the HIG table is in 1/1000 em; value / 1000 = em (e.g. body 17 pt: -26 -> -0.026em).
+   Caveat [judgment, verify]: WebKit appears to apply the system font's own size-dependent tracking, so explicit
+   tracking would double up in Safari. --tracking-on is 1 elsewhere and 0 where -apple-system-body parses (WebKit). */
+:root {
+  --tracking-on: 1;
+  --text-large-title-size: 2.125rem;  --text-large-title-leading: 2.5625rem; --text-large-title-weight: 400; --text-large-title-tracking: 0.012em;  /* 34/41 */
+  --text-title1-size: 1.75rem;        --text-title1-leading: 2.125rem;       --text-title1-weight: 400;       --text-title1-tracking: 0.014em;       /* 28/34 */
+  --text-title2-size: 1.375rem;       --text-title2-leading: 1.75rem;        --text-title2-weight: 400;       --text-title2-tracking: -0.012em;      /* 22/28 */
+  --text-title3-size: 1.25rem;        --text-title3-leading: 1.5625rem;      --text-title3-weight: 400;       --text-title3-tracking: -0.023em;      /* 20/25 */
+  --text-headline-size: 1.0625rem;    --text-headline-leading: 1.375rem;     --text-headline-weight: 600;     --text-headline-tracking: -0.026em;    /* 17/22 semibold */
+  --text-body-size: 1.0625rem;        --text-body-leading: 1.375rem;         --text-body-weight: 400;         --text-body-tracking: -0.026em;        /* 17/22 */
+  --text-callout-size: 1rem;          --text-callout-leading: 1.3125rem;     --text-callout-weight: 400;      --text-callout-tracking: -0.02em;      /* 16/21 */
+  --text-subhead-size: 0.9375rem;     --text-subhead-leading: 1.25rem;       --text-subhead-weight: 400;      --text-subhead-tracking: -0.016em;     /* 15/20 */
+  --text-footnote-size: 0.8125rem;    --text-footnote-leading: 1.125rem;     --text-footnote-weight: 400;     --text-footnote-tracking: -0.006em;    /* 13/18 */
+  --text-caption1-size: 0.75rem;      --text-caption1-leading: 1rem;         --text-caption1-weight: 400;     --text-caption1-tracking: 0em;         /* 12/16 */
+  --text-caption2-size: 0.6875rem;    --text-caption2-leading: 0.8125rem;    --text-caption2-weight: 400;     --text-caption2-tracking: 0.006em;     /* 11/13 */
+}
+@supports (font: -apple-system-body) { :root { --tracking-on: 0; } }
+
+/* macOS density: macOS text-style table [HIG typography] (body 13 px, headline bold, caption 2 medium) and the same tracking table at those sizes. */
+[data-density="mac"] {
+  --text-large-title-size: 1.625rem; --text-large-title-leading: 2rem;      --text-large-title-tracking: 0.008em;  /* 26/32 */
+  --text-title1-size: 1.375rem;      --text-title1-leading: 1.625rem;       --text-title1-tracking: -0.012em;      /* 22/26 */
+  --text-title2-size: 1.0625rem;     --text-title2-leading: 1.375rem;       --text-title2-tracking: -0.026em;      /* 17/22 */
+  --text-title3-size: 0.9375rem;     --text-title3-leading: 1.25rem;        --text-title3-tracking: -0.016em;      /* 15/20 */
+  --text-headline-size: 0.8125rem;   --text-headline-leading: 1rem;         --text-headline-weight: 700; --text-headline-tracking: -0.006em; /* 13/16 bold */
+  --text-body-size: 0.8125rem;       --text-body-leading: 1rem;             --text-body-tracking: -0.006em;        /* 13/16 */
+  --text-callout-size: 0.75rem;      --text-callout-leading: 0.9375rem;     --text-callout-tracking: 0em;          /* 12/15 */
+  --text-subhead-size: 0.6875rem;    --text-subhead-leading: 0.875rem;      --text-subhead-tracking: 0.006em;      /* 11/14 */
+  --text-footnote-size: 0.625rem;    --text-footnote-leading: 0.8125rem;    --text-footnote-tracking: 0.012em;     /* 10/13 */
+  --text-caption1-size: 0.625rem;    --text-caption1-leading: 0.8125rem;    --text-caption1-tracking: 0.012em;     /* 10/13 */
+  --text-caption2-size: 0.625rem;    --text-caption2-leading: 0.8125rem;    --text-caption2-weight: 500; --text-caption2-tracking: 0.012em; /* 10/13 medium */
+}
+.text-large-title, .text-title1, .text-title2, .text-title3, .text-headline, .text-body, .text-callout,
+.text-subhead, .text-footnote, .text-caption1, .text-caption2 { font-family: var(--font-text); }
+.text-large-title { font-size: var(--text-large-title-size); line-height: var(--text-large-title-leading); font-weight: var(--text-large-title-weight); letter-spacing: calc(var(--text-large-title-tracking) * var(--tracking-on)); }
+.text-title1 { font-size: var(--text-title1-size); line-height: var(--text-title1-leading); font-weight: var(--text-title1-weight); letter-spacing: calc(var(--text-title1-tracking) * var(--tracking-on)); }
+.text-title2 { font-size: var(--text-title2-size); line-height: var(--text-title2-leading); font-weight: var(--text-title2-weight); letter-spacing: calc(var(--text-title2-tracking) * var(--tracking-on)); }
+.text-title3 { font-size: var(--text-title3-size); line-height: var(--text-title3-leading); font-weight: var(--text-title3-weight); letter-spacing: calc(var(--text-title3-tracking) * var(--tracking-on)); }
+.text-headline { font-size: var(--text-headline-size); line-height: var(--text-headline-leading); font-weight: var(--text-headline-weight); letter-spacing: calc(var(--text-headline-tracking) * var(--tracking-on)); }
+.text-body { font-size: var(--text-body-size); line-height: var(--text-body-leading); font-weight: var(--text-body-weight); letter-spacing: calc(var(--text-body-tracking) * var(--tracking-on)); }
+.text-callout { font-size: var(--text-callout-size); line-height: var(--text-callout-leading); font-weight: var(--text-callout-weight); letter-spacing: calc(var(--text-callout-tracking) * var(--tracking-on)); }
+.text-subhead { font-size: var(--text-subhead-size); line-height: var(--text-subhead-leading); font-weight: var(--text-subhead-weight); letter-spacing: calc(var(--text-subhead-tracking) * var(--tracking-on)); }
+.text-footnote { font-size: var(--text-footnote-size); line-height: var(--text-footnote-leading); font-weight: var(--text-footnote-weight); letter-spacing: calc(var(--text-footnote-tracking) * var(--tracking-on)); }
+.text-caption1 { font-size: var(--text-caption1-size); line-height: var(--text-caption1-leading); font-weight: var(--text-caption1-weight); letter-spacing: calc(var(--text-caption1-tracking) * var(--tracking-on)); }
+.text-caption2 { font-size: var(--text-caption2-size); line-height: var(--text-caption2-leading); font-weight: var(--text-caption2-weight); letter-spacing: calc(var(--text-caption2-tracking) * var(--tracking-on)); }
+.tabular { font-variant-numeric: tabular-nums; } /* numbers that change or align in columns [judgment] */
+
+/* ============ 3. System colours [HIG color, iOS/iPadOS 26+ values] ============
+   light-dark(light, dark); the prefers-contrast block below swaps in the increased-contrast pair. */
+:root {
+  color-scheme: light dark;
+  --system-red: light-dark(#FF383C, #FF4245);    --system-orange: light-dark(#FF8D28, #FF9230);
+  --system-yellow: light-dark(#FFCC00, #FFD600); --system-green: light-dark(#34C759, #30D158);
+  --system-mint: light-dark(#00C8B3, #00DAC3);   --system-teal: light-dark(#00C3D0, #00D2E0);
+  --system-cyan: light-dark(#00C0E8, #3CD3FE);   --system-blue: light-dark(#0088FF, #0091FF);
+  --system-indigo: light-dark(#6155F5, #6D7CFF); --system-purple: light-dark(#CB30E0, #DB34F2);
+  --system-pink: light-dark(#FF2D55, #FF375F);   --system-brown: light-dark(#AC7F5E, #B78A66);
+  --system-gray: light-dark(#8E8E93, #8E8E93);   --system-gray2: light-dark(#AEAEB2, #636366);
+  --system-gray3: light-dark(#C7C7CC, #48484A);  --system-gray4: light-dark(#D1D1D6, #3A3A3C);
+  --system-gray5: light-dark(#E5E5EA, #2C2C2E);  --system-gray6: light-dark(#F2F2F7, #1C1C1E);
+}
+@media (prefers-contrast: more) {
+  :root {
+    --system-red: light-dark(#E9152D, #FF6165);    --system-orange: light-dark(#C55300, #FFA056);
+    --system-yellow: light-dark(#A16A00, #FEDF43); --system-green: light-dark(#008932, #4AD968);
+    --system-mint: light-dark(#008575, #54DFCB);   --system-teal: light-dark(#008198, #3BDDEC);
+    --system-cyan: light-dark(#007EAE, #6DD9FF);   --system-blue: light-dark(#1E6EF4, #5CB8FF);
+    --system-indigo: light-dark(#564ADE, #A7AAFF); --system-purple: light-dark(#B02FC2, #EA8DFF);
+    --system-pink: light-dark(#E7124D, #FF8AC4);   --system-brown: light-dark(#956D51, #DBA679);
+    --system-gray: light-dark(#6C6C70, #AEAEB2);   --system-gray2: light-dark(#8E8E93, #7C7C80);
+    --system-gray3: light-dark(#AEAEB2, #545456);  --system-gray4: light-dark(#BCBCC0, #444446);
+    --system-gray5: light-dark(#D8D8DC, #363638);  --system-gray6: light-dark(#EBEBF0, #242426);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ============ 4. Semantic colours ============
+   The HIG lists the semantic NAMES but not their values. Backgrounds map onto the gray table where they match;
+   label / fill / separator alphas are UIKit values, not in the HIG, verify in Apple Design Resources [UIKit].
+   Contrast measured with scripts/contrast.py (HIG: 4.5:1 for text up to 17 pt). */
+:root {
+  --label: light-dark(#000000, #FFFFFF);
+  /* UIKit secondaryLabel = rgba(60,60,67,.6) light: 3.44:1 on white, 3.30:1 on gray6 = FAILS 4.5:1. Kept for reference only. */
+  --secondary-label-uikit: light-dark(rgba(60,60,67,.6), rgba(235,235,245,.6));
+  --tertiary-label-uikit: light-dark(rgba(60,60,67,.3), rgba(235,235,245,.3)); /* decorative / disabled only: never text that must be read */
+  --secondary-label: light-dark(rgba(60,60,67,.82), rgba(235,235,245,.6));   /* light 6.33:1 white, 5.88:1 gray6 · dark 6.36:1 black, 5.27:1 #2C2C2E  [judgment] */
+  --tertiary-label: light-dark(rgba(60,60,67,.74), rgba(235,235,245,.55));   /* light 5.02:1 white, 4.72:1 gray6 · dark 5.22:1 #1C1C1E, 4.68:1 #2C2C2E  [judgment] */
+  --quaternary-label: light-dark(rgba(60,60,67,.18), rgba(235,235,245,.16)); /* UIKit; decorative only (dividers, disabled glyphs), never text */
+  --placeholder: var(--tertiary-label);                                      /* UIKit uses .3 alpha; raised so placeholder text stays readable */
+
+  --background: light-dark(#FFFFFF, #000000);
+  --secondary-background: var(--system-gray6);                                 /* = gray6 (#F2F2F7 / #1C1C1E) */
+  --tertiary-background: light-dark(#FFFFFF, var(--system-gray5));             /* dark = gray5 (#2C2C2E) */
+  --grouped-background: light-dark(var(--system-gray6), #000000);
+  --secondary-grouped-background: light-dark(#FFFFFF, var(--system-gray6));    /* inset-grouped row surface */
+  --tertiary-grouped-background: light-dark(var(--system-gray6), var(--system-gray5));
+
+  --separator: light-dark(rgba(60,60,67,.29), rgba(84,84,88,.6));             /* UIKit */
+  --opaque-separator: light-dark(#C6C6C8, #38383A);                           /* UIKit */
+  --fill: light-dark(rgba(120,120,128,.2), rgba(120,120,128,.36));            /* UIKit */
+  --secondary-fill: light-dark(rgba(120,120,128,.16), rgba(120,120,128,.32)); /* UIKit */
+  --tertiary-fill: light-dark(rgba(118,118,128,.12), rgba(118,118,128,.24));  /* UIKit */
+  --quaternary-fill: light-dark(rgba(116,116,128,.08), rgba(118,118,128,.18));/* UIKit */
+
+  /* Tint. --tint (system blue) is for non-text marks: icons, toggles, selection. #0088FF is 3.52:1 on white and
+     3.15:1 on gray6: it FAILS 4.5:1 as small text. --tint-text is darker (light) / lighter (dark) so text passes. */
+  --tint: var(--system-blue);
+  --tint-text: light-dark(#1A66E6, #3AA5FF);   /* [judgment] light 5.14:1 white, 4.60:1 gray6 · dark 8.01:1 black, 5.31:1 #2C2C2E */
+  --tint-fill: #0A6FE0;                        /* [judgment] fill behind white labels (prominent buttons): white on it = 4.81:1 */
+  --on-tint: #FFFFFF;                          /* white on #0088FF would be only 3.52:1, hence --tint-fill for text-bearing fills */
+  --link: var(--tint-text);
+  --destructive: light-dark(#D91228, #FF6165); /* [judgment] red as text: light 5.16:1 white, 4.63:1 gray6 · dark 4.74:1 on #2C2C2E */
+}
+@media (prefers-contrast: more) {
+  :root {
+    --secondary-label: light-dark(rgba(60,60,67,.9), rgba(235,235,245,.75));
+    --tertiary-label: light-dark(rgba(60,60,67,.82), rgba(235,235,245,.65));
+    --separator: light-dark(rgba(60,60,67,.55), rgba(84,84,88,.9)); /* [judgment] */
+    --tint-text: light-dark(#165FD9, #5CB8FF); /* [judgment] 5.72:1 white, 5.12:1 gray6 · dark 9.76:1 black */
+    --tint-fill: #0F55CC;
+  }
+}
+
+/* ============ 5. Materials: CONTENT layer (translucent backgrounds behind content) [HIG materials]
+   Alpha values are [judgment]; the HIG names four thicknesses, not CSS numbers. Not Liquid Glass. ============ */
+:root {
+  --material-ultrathin: light-dark(rgba(255,255,255,.45), rgba(40,40,42,.45));
+  --material-thin: light-dark(rgba(255,255,255,.62), rgba(40,40,42,.62));
+  --material-regular: light-dark(rgba(255,255,255,.76), rgba(36,36,38,.76));
+  --material-thick: light-dark(rgba(255,255,255,.88), rgba(32,32,34,.88));
+  --material-blur: blur(24px) saturate(180%);
+}
+.material-ultrathin, .material-thin, .material-regular, .material-thick {
+  -webkit-backdrop-filter: var(--material-blur); backdrop-filter: var(--material-blur);
+}
+.material-ultrathin { background: var(--material-ultrathin); } .material-thin { background: var(--material-thin); }
+.material-regular { background: var(--material-regular); }     .material-thick { background: var(--material-thick); }
+
+/* ============ 6. Glass: FUNCTIONAL layer ONLY (bars, tab bar, toolbar buttons, popovers, sheet chrome) ============
+   CSS cannot reproduce Liquid Glass lensing (refraction, specular response to motion). This is an approximation
+   for small floating controls. Never on cards, list rows, content panels or page backgrounds [HIG materials].
+   Keep few blurred layers on screen and keep them small (each backdrop-filter is a GPU cost) [judgment]. */
+:root {
+  --glass-bg: light-dark(rgba(255,255,255,.58), rgba(44,44,46,.55));
+  --glass-clear-bg: light-dark(rgba(255,255,255,.14), rgba(255,255,255,.08));
+  --glass-rim: light-dark(rgba(255,255,255,.7), rgba(255,255,255,.22));
+  --glass-shadow: 0 6px 24px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.10);
+  --glass-dim: rgba(0,0,0,.35); /* [HIG materials] 35% dark dimming layer for bright content behind clear glass */
+}
+.glass, .glass-clear {
+  position: relative; color: var(--label); border-radius: var(--glass-radius, var(--radius-capsule));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%); backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  background: var(--glass-bg);
+  box-shadow: inset 0 0 0 .5px var(--glass-rim), inset 0 1px 0 var(--glass-rim), var(--glass-shadow);
+}
+.glass-clear { --glass-blur: 6px; background: var(--glass-clear-bg); }
+/* Clear glass only over visually rich media; add .glass-dim to the media wrapper when the media is bright. */
+.glass-dim { position: relative; isolation: isolate; }
+.glass-dim::before { content: ""; position: absolute; inset: 0; background: var(--glass-dim); pointer-events: none; z-index: 0; border-radius: inherit; }
+.glass-dim > * { position: relative; z-index: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .material-regular, .material-thin, .material-ultrathin, .material-thick { background: light-dark(#F2F2F7, #1C1C1E); }
+  .glass-clear { background: light-dark(rgba(242,242,247,.9), rgba(28,28,30,.9)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-clear, .material-ultrathin, .material-thin, .material-regular, .material-thick {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background: light-dark(rgba(246,246,248,.97), rgba(28,28,30,.97)); }
+}
+@media (prefers-contrast: more) {
+  .glass, .glass-clear, .material-regular, .material-thick, .material-thin, .material-ultrathin {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--background); box-shadow: none; border: 1px solid var(--separator); }
+}
+@media (forced-colors: active) {
+  .glass, .glass-clear, .material-regular, .material-thick, .material-thin, .material-ultrathin {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+}
+
+/* ============ 7. Shape ============ */
+:root {
+  --radius-capsule: 999px;
+  --radius-container: 26px; /* set on a parent whose corners the child must follow */
+  --inset: 8px;             /* the child's distance from the parent edge */
+  --radius-min: 6px;        /* [judgment] floor so tiny insets never go square */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 26px; /* [judgment] named container radii: chip, grouped list, card/popover, sheet */
+}
+/* Concentric corners: inner radius = outer radius - inset (concentric shapes, see references/liquid-glass.md). */
+.concentric { border-radius: max(var(--radius-min, 6px), calc(var(--radius-container) - var(--inset))); }
+
+/* ============ 8. Spacing, targets, margins, safe areas ============ */
+:root {
+  /* A 4-px scale is a web CONVENTION [judgment], not a HIG rule; the HIG says "use consistent spacing". */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 48px; --space-10: 64px;
+  --target-min: 44px;        /* minimum hit region, 44x44 pt on iOS [HIG buttons, accessibility]; 60x60 in visionOS */
+  --margin-compact: 16px; --margin-regular: 20px; /* [judgment] the HIG snapshot gives no iOS margin values */
+  --readable-width: 42rem;   /* [judgment] long-text measure */
+  --safe-top: env(safe-area-inset-top, 0px); --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px);
+}
+.safe-pad { padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
+.safe-bottom { padding-bottom: max(var(--space-2), var(--safe-bottom)); }
+.touch-target { min-width: var(--target-min); min-height: var(--target-min); } /* grow the hit area, not the glyph */
+
+/* ============ 9. Motion [judgment]: springs approximated with CSS linear() ============
+   Generated from damped-spring step responses (damping ratio 1.0 / 0.85 / 0.7), settle time = the duration you pick.
+   Apple's spring parameters are duration + bounce (WWDC23 "Springs"); these are look-alikes, not Apple's curves.
+   Use transitions for interruptible UI (they retarget mid-flight), keyframes only for one-shots. */
+:root {
+  --ease-spring-smooth: linear(0, .083, .246, .417, .566, .686, .777, .844, .893, .927, .95, .967, .978, .985, .99, .993, .996, .997, .998, .999, 1);
+  --ease-spring-snappy: linear(0, .094, .284, .483, .653, .783, .875, .934, .971, .991, 1.001, 1.005, 1.006, 1.006, 1.004, 1.003, 1.002, 1.001, 1.001, 1, 1, 1, 1);
+  --ease-spring-bouncy: linear(0, .071, .231, .42, .601, .753, .871, .953, 1.005, 1.033, 1.045, 1.045, 1.04, 1.032, 1.023, 1.015, 1.009, 1.004, 1.001, .999, .998, .998, .998, .998, 1);
+  --duration-quick: 200ms; --duration-base: 450ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-quick: 1ms; --duration-base: 1ms; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ============ 10. Focus and base ============ */
+:root { --focus-ring: 3px solid var(--tint-text); } /* >= 3:1 against its surroundings in both appearances */
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; } /* only mouse/touch focus loses the ring; keyboard focus never does */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* keep font-size at the browser default so rem scales */
+body {
+  margin: 0; background: var(--background); color: var(--label); font-family: var(--font-text);
+  font-size: var(--text-body-size); line-height: var(--text-body-leading); font-weight: var(--text-body-weight);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+}
+a { color: var(--link); }
+::placeholder { color: var(--placeholder); opacity: 1; }
+::selection { background: color-mix(in srgb, var(--tint) 30%, transparent); }

@@ -1,0 +1,18 @@
+{
+ "eval_name": "web-reading-dashboard",
+ "prompt": "I track my reading in a little web dashboard and it looks like a generic bootstrap thing. Can you rebuild it as a single index.html (no frameworks, no external requests) that looks and feels like a real current Apple app \u2014 like something on macOS/iPadOS today. It needs a sidebar with Library, Reading Now, Want to Read and Stats; a Reading Now view with a list of 5 books (title, author, a progress bar, pages left) and a little weekly summary at the top; a search field; an \"Add Book\" action. Light and dark mode please, and it should still work on my phone.",
+ "assertions": [
+  "index.html uses a system font stack (system-ui or -apple-system) and loads no font files",
+  "index.html makes no external network requests (no remote scripts, stylesheets, fonts or images)",
+  "index.html supports dark mode with distinct dark colour values (prefers-color-scheme or an equivalent theme switch)",
+  "Blur or backdrop-filter, if used, is applied only to bars, the sidebar, toolbar, tab bar, search or floating controls \u2014 not to book rows or summary cards",
+  "index.html does not use the pre-2025 Apple colours #007AFF, #FF3B30 or #FF9500",
+  "Primary and secondary text colours measure at least 4.5:1 against their backgrounds in both light and dark appearance",
+  "Buttons, tab/sidebar items and list rows have a minimum hit target of 44 px",
+  "index.html has visible keyboard focus styles (:focus-visible) and no bare outline:none without a replacement",
+  "index.html respects prefers-reduced-motion",
+  "index.html provides a fallback for reduced transparency or for browsers without backdrop-filter",
+  "On narrow widths the sidebar becomes a tab bar or another compact navigation pattern",
+  "index.html uses accessible semantics: a nav landmark, a labelled search field, and progress values exposed to assistive tech"
+ ]
+}

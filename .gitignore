@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Apple's own text (HIG pages, WWDC transcripts and digests built from them) is © Apple Inc.
+# Kept locally for verification only. Regenerate with the commands in README.md.
+research/hig-corpus/
+research/wwdc-transcripts/
+research/platform-digests/
+research/hig-changes-since-2025-06.txt
