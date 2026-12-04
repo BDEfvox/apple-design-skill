@@ -327,7 +327,7 @@ Names come from the HIG pages and WWDC transcripts above and were checked agains
 - Hand-drawn dividers under bars instead of a scroll edge effect; two stacked edge effects; edge effect with nothing floating above. `[scroll-views]`
 - Fixed corner radii everywhere so nested shapes look pinched. `[talk: Get to know the new design system, 2025]`
 - Quarter-circle corners (CSS `border-radius` alone, `layer.cornerRadius` without `cornerCurve`, SwiftUI `.cornerRadius()`), or `corner-shape: squircle` at the same radius (too square). See `shape.md`. `[app-icons]` `[judgment]`
-- Glass drawn with a uniform white border. Real glass has a lit edge: bright top and bottom rim, dim sides, a dark outer hairline in dark mode. `[judgment, measured]`
+- Glass drawn with a uniform white border. Real glass has a lit edge: bright top and bottom rim, dim sides, a dark outer hairline in dark mode. `[judgment] (measured)`
 - Backdrop blur on content cards to get the "glass pill" look. Use an opaque lit surface (fill + lit edge), as `shape.md` §4 shows. `[materials]`
 - Four-or-five tabs "because HIG says so": the current HIG gives no fixed tab count. `[tab-bars]`
 - Screen-specific actions (checkout) in the tab bar accessory. `[talk: Get to know the new design system, 2025]`

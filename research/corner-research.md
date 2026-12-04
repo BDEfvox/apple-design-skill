@@ -23,6 +23,22 @@ Apple's curve comes from the widely circulated reverse-engineering of UIKit's co
 
 Chosen tokens: `--squircle-k: 1.38; --squircle-scale: 1.24`.
 
+### Cross-check against Apple's own renderer (macOS 27 SDK)
+
+- `CALayer.cornerCurveExpansionFactor(.continuous)` returns **1.528665** (circular: 1.0), the same extent as the community curve's 1.52866483.
+- The QuartzCore header says `cornerCurve` "Defaults to 'kCACornerCurveCircular'".
+- A 1200 × 1200 `CALayer` with `cornerRadius = 200` and `cornerCurve = .continuous` was rendered with `layer.render(in:)` into an 8-bit bitmap, and the corner was traced by per-row coverage. The measurement floor, from rendering `.circular` against an exact circle, is 0.002 r.
+
+| Comparison | Max distance (× r) |
+|---|---|
+| Core Animation continuous vs community Bézier curve | 0.0052 |
+| Core Animation vs best superellipse (K ≈ 1.34–1.36, R ≈ 1.22–1.23 r) | 0.0046–0.0047 |
+| Core Animation vs the tokens (K 1.38, R 1.24 r) | 0.0076 |
+| Core Animation vs plain circle | 0.0141 |
+| Core Animation vs `squircle` at the same radius | 0.1873 |
+
+The best-fit parameters move with sampling (stride) by more than the gap between them and the tokens, so the tokens stay. Pitfall: with r = 400 in a 1200 px box (1.53 r > half the side), Core Animation alters the curve (extent 1.70 r). Apple, too, changes continuous corners whose extent would exceed half the side, which is another reason to switch to capsules there.
+
 ## Screenshot measurements
 
 Edge profiles were traced at sub-pixel precision and fitted with both curves (RMS error in screenshot px).

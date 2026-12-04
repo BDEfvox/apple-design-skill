@@ -168,7 +168,7 @@
    CSS cannot reproduce Liquid Glass lensing (refraction, specular response to motion). This is an approximation
    for small floating controls. Never on cards, list rows, content panels or page backgrounds [HIG materials].
    Keep few blurred layers on screen and keep them small (each backdrop-filter is a GPU cost) [judgment].
-   What makes it read as Apple glass rather than "frosted panel" [judgment, measured from iOS 26 screenshots]:
+   What makes it read as Apple glass rather than "frosted panel" [judgment] (measured from iOS 26 screenshots):
    - a LIT EDGE, not a uniform border: a 1 px rim that is bright along the top and bottom edges and fades to almost
      nothing on the sides, plus a faint inner sheen just inside those edges (::before ring, below);
    - a dark hairline just outside the shape in dark mode, and a soft, wide, low drop shadow;
@@ -272,7 +272,7 @@
    CSS border-radius draws quarter circles. corner-shape (CSS Borders 4) fixes that where supported: Chrome/Edge 139+,
    Firefox 164+, Safari 27.3+ per caniuse (Dec 2026); others fall back to plain round corners at the same size.
 
-   Matching Apple's curve [judgment, measured]: the continuous corner with radius r is matched by
+   Matching Apple's curve [judgment] (measured): the continuous corner with radius r is matched by
    superellipse(1.38) with border-radius 1.24 x r (max deviation 0.4 % of r, vs 1.25 % for a plain circle).
    The `squircle` keyword (= superellipse(2)) at the SAME radius is off by 19 % of r: corners look too square.
    Method and script: tools/fit_corner_shape.py. Always write radii as Apple-equivalent values (--r); the scale is

@@ -57,7 +57,7 @@ designs feel generic. `[judgment]` throughout unless tagged.
 | Cliché | Instead |
 |---|---|
 | **Glass everywhere** — frosted cards, frosted panels, frosted page backgrounds ("glassmorphism") | Glass only for the floating control layer; content on solid or standard-material surfaces `[materials]` |
-| **Frosted-pane glass** — white 20 % fill, uniform 1 px white border, big blur, square-ish corners | Lit edge (bright top and bottom, dim sides), dark outer hairline, mostly-backdrop fill, capsule or circle shape (`shape.md` §4) `[judgment, measured]` |
+| **Frosted-pane glass** — white 20 % fill, uniform 1 px white border, big blur, square-ish corners | Lit edge (bright top and bottom, dim sides), dark outer hairline, mostly-backdrop fill, capsule or circle shape (`shape.md` §4) `[judgment] (measured)` |
 | **Card soup with one radius** — every box 12 px, nested boxes 12 px, buttons 12 px | Capsules and circles float; continuous rounded rectangles hold content; nested radius = parent − inset `[talk: Get to know the new design system, 2025]` |
 | **Fragmented cards** — every item in its own bordered, tinted card, often with a coloured left bar | One grouped surface with separators (inset grouped list); cards only for truly independent objects |
 | **Gradient text, purple-to-blue gradient heroes, neon glows** | Solid colour type; one accent; imagery from the product |

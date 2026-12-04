@@ -25,9 +25,10 @@ An ordinary rounded corner is a quarter circle: a straight edge runs into an arc
 
 - **Apple uses one corner curve across hardware, icons and UI.** "The system applies masking to produce rounded corners that precisely match the curvature of other rounded interface elements throughout the system and the bezel of the physical device itself." `[app-icons]`
 - **SwiftUI rounded rectangles are continuous by default.** `RoundedCornerStyle.continuous` is "Continuous curvature rounded rect corners"; `.circular` is "Quarter-circle rounded rect corners". `RoundedRectangle(cornerRadius:style:)`, `Shape.rect(cornerRadius:style:)` and `Capsule(style:)` all default to `.continuous`. `[apple-docs]`
-- **UIKit and Core Animation are not.** `CALayer.cornerCurve` (iOS 13+) defaults to circular; set `.continuous`. iOS 26's `cornerConfiguration` is the modern route (§6). `[apple-docs]` (`apple_api.py` doesn't index QuartzCore, so it reports `cornerCurve` as missing. The property exists.)
+- **UIKit and Core Animation are not.** `CALayer.cornerCurve` (iOS 13+) "Defaults to 'kCACornerCurveCircular'" (QuartzCore SDK header `CALayer.h`); set `.continuous`. iOS 26's `cornerConfiguration` is the modern route (§6). `[apple-docs]` (`apple_api.py` doesn't index QuartzCore, so it reports `cornerCurve` as missing. The property exists.)
+- **Apple's own numbers:** `CALayer.cornerCurveExpansionFactor(.continuous)` returns **1.528665**: the continuous corner reaches 1.53 × r along each edge, against 1.0 for a circle. `[apple-docs] (run on the macOS 27 SDK)`
 - **"Inner radius plus padding equals outer radius; set corners to continuous."** `[talk: Design for spatial user interfaces, 2023]`
-- **Measured on iOS 26 screenshots:** a Shortcuts tile corner fits the continuous curve with 0.27 px RMS error, against 0.70 px for the best circle. A Piru panel fits at 0.27 vs 0.39 px, and a Piru card at 0.23 vs 0.31 px. `[judgment, measured: research/corner-research.md]`
+- **Measured on iOS 26 screenshots:** a Shortcuts tile corner fits the continuous curve with 0.27 px RMS error, against 0.70 px for the best circle. A Piru panel fits at 0.27 vs 0.39 px, and a Piru card at 0.23 vs 0.31 px. `[judgment] (measured: research/corner-research.md)`
 
 **When it shows.** The difference is up to 1.25 % of r in position, but the kink is what you notice. It is most visible on large radii (tiles, panels, sheets, icons) and wherever a lit edge or border follows the corner. Small radii (under ~8 pt) hardly differ.
 
@@ -43,7 +44,7 @@ Apple's design system has three shape types: fixed, capsule and concentric `[tal
 | **Concentric** | parent radius − inset | Anything nested inside a rounded container: a card in a panel, a button in a sheet, a selected item in a bar, artwork in a widget | Piru cards in the panel, T3 selected tab in the tab bar, icons in the Dock |
 | **Fixed** | constant radius | Elements that never nest and never stand at a screen edge | Small tiles in list rows |
 
-- **Prefer circular or capsule-shaped buttons; use rounded rectangles for text buttons in a vertical stack and capsules in a horizontal row.** The HIG says this on its visionOS buttons page; iOS 26's capsule bars follow the same logic. `[buttons]` `[judgment for iOS]`
+- **Prefer circular or capsule-shaped buttons; use rounded rectangles for text buttons in a vertical stack and capsules in a horizontal row.** The HIG says this on its visionOS buttons page; iOS 26's capsule bars follow the same logic. `[buttons]` `[judgment] (for iOS)`
 - **Bordered macOS buttons are capsules by default.** Mini, Small and Medium keep rounded rectangles for density; Large is a capsule. `[talk: Get to know the new design system, 2025]`
 - **A capsule is never a "rounded rectangle with a big radius".** Its ends are true half-circles at every size. Pick capsule or rounded rectangle on purpose. If a rounded rectangle's continuous radius would exceed about a third of its height, make it a capsule. `[judgment]`
 
@@ -69,7 +70,7 @@ Every radius on screen derives from the one outside it. Start at the outermost c
 | `--radius-xl` | 28 | Tiles and panels (a Shortcuts tile measures ≈ 28 pt), sidebars, alerts |
 | `--radius-2xl` | 38 | Sheets and large panels near the screen edge |
 
-**Worked chain (the Piru-style journal):** panel r 38 with 12 px padding → cards r 38 − 12 = 26 → tags are capsules (they don't nest a radius, so they are exempt). Piru itself measures panel ≈ 18 pt and card ≈ 15.5 pt at ≈ 6.5 pt inset, slightly rounder than strictly concentric (≈ 12 pt). That reads fine because the inset is small. Going rounder than concentric with a small inset is tolerable; going squarer, so that the corner pinches, never is. Default to strict concentric. `[judgment, measured]`
+**Worked chain (the Piru-style journal):** panel r 38 with 12 px padding → cards r 38 − 12 = 26 → tags are capsules (they don't nest a radius, so they are exempt). Piru itself measures panel ≈ 18 pt and card ≈ 15.5 pt at ≈ 6.5 pt inset, slightly rounder than strictly concentric (≈ 12 pt). That reads fine because the inset is small. Going rounder than concentric with a small inset is tolerable; going squarer, so that the corner pinches, never is. Default to strict concentric. `[judgment] (measured)`
 
 ## 4. Surfaces: glass, lit surfaces and plain fills
 
@@ -82,25 +83,25 @@ The look that makes iOS 26 apps feel right comes from three surface tiers stacke
 | **Plain fill / recessed fill** | On top of either | A tint at low alpha, or a darker fill, inside a surface. Never glass on glass. | Tags ("oral"), selected tab in a glass bar, segmented selection, the play button on a Shortcuts tile |
 
 - **Glass is only for the functional layer.** Cards, rows and panels get lit surfaces or plain fills. `[materials]` `[talk: Meet Liquid Glass, 2025]`
-- **Things on top of glass use fills, transparency and vibrancy** so they read as part of the material. `[talk: Meet Liquid Glass, 2025]` A selected tab is a recessed capsule (T3: #070707 inside a #1D1D1D bar), not a second glass pill.
-- **The cards people call "glass pills" aren't glass.** Piru's cards sample as opaque #2B241E and #1E2728 on a #222 panel. They look glassy because of the lit edge and the tint, not because of blur. Build them as lit surfaces. `[judgment, measured]`
+- **Things on top of glass use fills, transparency and vibrancy** so they read as part of the material. `[talk: Meet Liquid Glass, 2025]` A selected tab is a recessed capsule (T3: #070707 inside a #1D1D1D bar), not a second glass pill. `[judgment]` (measured)
+- **The cards people call "glass pills" aren't glass.** Piru's cards sample as opaque #2B241E and #1E2728 on a #222 panel. They look glassy because of the lit edge and the tint, not because of blur. Build them as lit surfaces. `[judgment] (measured)`
 
-**Anatomy of the glass look** (dark mode samples from Piru and T3; light mode mirrors it) `[judgment, measured]`:
-- **Fill:** mostly backdrop. Over black the bar reads #1B1B1B to #1D1D1D: dark grey, not white frost.
-- **Lit edge:** a 1 px rim, bright along the top (#535353 to #5A5A5A) **and** bottom (#555555), fading to almost nothing on the sides. It isn't a uniform border.
-- **Inner sheen:** a few pixels of light just inside the top and bottom edges, fading into the fill.
-- **Outer hairline:** a dark line just outside the shape (#121212 on black), then a soft, wide, low drop shadow.
+**Anatomy of the glass look** (dark mode samples from Piru and T3; light mode mirrors it) `[judgment] (measured)`:
+- **Fill:** mostly backdrop. Over black the bar reads #1B1B1B to #1D1D1D: dark grey, not white frost. `[judgment]` (measured)
+- **Lit edge:** a 1 px rim, bright along the top (#535353 to #5A5A5A) **and** bottom (#555555), fading to almost nothing on the sides. It isn't a uniform border. `[judgment]` (measured)
+- **Inner sheen:** a few pixels of light just inside the top and bottom edges, fading into the fill. `[judgment]` (measured)
+- **Outer hairline:** a dark line just outside the shape (#121212 on black), then a soft, wide, low drop shadow. `[judgment]` (measured)
 - **Symbols:** monochrome by default. Piru tints its glass symbols with the app accent (pink), which works because the accent means "this app's action". Keep it to one colour.
 
 Lit surfaces copy that edge: bright top and bottom rim, dark side hairline, faint sheen. The tint and a fill that is a touch darker or lighter than the panel separate the card. Shadows aren't needed.
 
 ## 5. Anatomy of real screens
 
-- **Home Screen.** Icons, folders and the Dock all share the continuous curve; the Dock is a large glass rounded rectangle concentric with the display, with icons inside at a matching inset. The Search pill is a capsule. `[judgment, observed]`
-- **Shortcuts.** Two-column tiles with continuous r ≈ 28 pt and a vertical gradient fill. The play button is a circle with a white fill at ~15 % (a fill on the tile, not glass). Bar buttons: a circle for Back, a capsule for "Select", a circular glass "+" floating at the bottom centre. `[judgment, observed]`
-- **New Shortcut (Apple Intelligence prompt).** One large continuous-corner card with a warm glow, a capsule text field, a circular close button. The keyboard keys are continuous rounded rectangles in a container whose top corners follow the display. `[judgment, observed]`
-- **Piru (Journal).** Timeline on the left; on the right a panel (r ≈ 18 pt) holding lit, tinted cards with capsule tags; the title centred; one glass capsule groups Filter and More at top right; at the bottom a glass circle, a glass capsule accessory (a mini dose curve, the item, "+") and a glass search circle; small capsule chips mark times on the timeline. `[judgment, observed]`
-- **T3 Code.** A glass capsule tab bar with a recessed, concentric selected capsule; a separate circular glass compose button beside it; filter chips are capsules with a fill and a hairline; list rows are plain (no cards), separated by space. In a thread: a circular back button, a glass capsule grouping three icons, and a capsule composer holding a circular send button. `[judgment, observed]`
+- **Home Screen.** Icons, folders and the Dock all share the continuous curve; the Dock is a large glass rounded rectangle concentric with the display, with icons inside at a matching inset. The Search pill is a capsule. `[judgment] (observed)`
+- **Shortcuts.** Two-column tiles with continuous r ≈ 28 pt and a vertical gradient fill. The play button is a circle with a white fill at ~15 % (a fill on the tile, not glass). Bar buttons: a circle for Back, a capsule for "Select", a circular glass "+" floating at the bottom centre. `[judgment] (observed)`
+- **New Shortcut (Apple Intelligence prompt).** One large continuous-corner card with a warm glow, a capsule text field, a circular close button. The keyboard keys are continuous rounded rectangles in a container whose top corners follow the display. `[judgment] (observed)`
+- **Piru (Journal).** Timeline on the left; on the right a panel (r ≈ 18 pt) holding lit, tinted cards with capsule tags; the title centred; one glass capsule groups Filter and More at top right; at the bottom a glass circle, a glass capsule accessory (a mini dose curve, the item, "+") and a glass search circle; small capsule chips mark times on the timeline. `[judgment] (observed)`
+- **T3 Code.** A glass capsule tab bar with a recessed, concentric selected capsule; a separate circular glass compose button beside it; filter chips are capsules with a fill and a hairline; list rows are plain (no cards), separated by space. In a thread: a circular back button, a glass capsule grouping three icons, and a capsule composer holding a circular send button. `[judgment] (observed)`
 
 The pattern: **circles and capsules float, continuous rounded rectangles hold content, nested radii shrink by the inset, and nothing floating is a square-cornered box.**
 
@@ -145,7 +146,7 @@ Glass views (`UIVisualEffectView` + `UIGlassEffect`) default to a capsule; when 
 
 CSS `border-radius` draws quarter circles. **`corner-shape`** (CSS Borders 4) changes the curve inside the border-radius box: `round` = `superellipse(1)`, `squircle` = `superellipse(2)`, with exponent 2^K. `border`, `outline`, `background`, `overflow` clipping and `backdrop-filter` follow the shape; `box-shadow` scales the path rather than following it exactly. Support (caniuse, Dec 2026): Chrome/Edge 139+, Firefox 164+, Safari 27.3+ (iOS row not confirmed). Treat it as progressive enhancement.
 
-**The fit.** Apple's continuous corner of radius r ≈ `corner-shape: superellipse(1.38)` with `border-radius: 1.24 × r` (max error 0.4 % of r). A plain circle is off by 1.25 %; the `squircle` keyword at the same radius is off by **19 %**, which looks visibly too square. `[judgment, measured: tools/fit_corner_shape.py]`
+**The fit.** Apple's continuous corner of radius r ≈ `corner-shape: superellipse(1.38)` with `border-radius: 1.24 × r`. Against the community Bézier curve the max error is 0.4 % of r; against a corner rendered by Core Animation itself it is 0.5–0.8 % of r, within measurement noise of the best fit and under 0.25 px at r = 28. A plain circle is off by 1.25–1.4 %; the `squircle` keyword at the same radius is off by **19 %**, which looks visibly too square. `[judgment] (measured: tools/fit_corner_shape.py, research/corner-research.md)`
 
 ```css
 /* apple-tokens.css §7 — write the Apple radius in --r; the scale only applies where corner-shape exists */
@@ -165,7 +166,7 @@ Rules:
 - **Lit edge, not `border`.** Draw the rim as a masked `::before` ring (`padding: 1px`, vertical gradient bright → dim → bright, `mask-composite: exclude`) with `border-radius: inherit; corner-shape: inherit`. Don't use `border-image`, which ignores the radius. `.glass` and `.surface-lit` in the tokens do this.
 - **Exact SVG paths only for heroes.** A `clip-path: path()` built from Apple's curve is exact everywhere, but it clips shadows and needs recomputing on resize. Use it for one hero element at most, never for body UI. `[judgment]`
 - **Reduce Transparency / Increased Contrast / forced colours** drop the blur and the rim (the tokens do); the shape stays.
-- **React Native:** set `borderCurve: 'continuous'` next to `borderRadius` (iOS only; Android draws circular arcs). `[judgment, verify in the React Native docs]`
+- **React Native:** set `borderCurve: 'continuous'` next to `borderRadius` (iOS only; Android draws circular arcs). `[judgment] (verify in the React Native docs)`
 
 ## 8. Mistakes and review checks
 

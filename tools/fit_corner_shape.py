@@ -4,7 +4,9 @@
 Apple's continuous rounded-rect corner is not a true superellipse. The curve below is the widely used
 reverse-engineering of UIKit's continuous corner (published by PaintCode for iOS 7 and reused in many
 open-source "continuous corners" libraries): three cubic Beziers joined by two short lines, reaching
-1.52866483 x r along each edge. It is a community measurement, not an Apple-published formula.
+1.52866483 x r along each edge. It is a community measurement, not an Apple-published formula, but CALayer.cornerCurveExpansionFactor(.continuous)
+returns 1.528665, and a corner rendered by Core Animation (macOS 27 SDK) lies within 0.005 r of it
+(research/corner-research.md).
 
 CSS Borders 4 defines superellipse(K) inside the border-radius box R x R as |x|^n + |y|^n = 1 with n = 2^K
 (K=1 is the ordinary round corner, `squircle` is K=2). This script searches K and R/r for the smallest
