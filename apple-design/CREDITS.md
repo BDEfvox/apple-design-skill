@@ -9,6 +9,16 @@
 - System colour values in `scripts/contrast.py` and `assets/apple-tokens.css` are taken from the HIG's colour
   specifications tables.
 
+## Continuous corners and the web
+- **CSS Borders and Box Decorations Level 4** (W3C CSSWG editor's draft) — `corner-shape` and the superellipse(K)
+  definition used for the web corner tokens. Browser support from MDN and caniuse (read 4 Dec 2026).
+- **Continuous-corner curve** — the Bézier coefficients in `tools/fit_corner_shape.py` are the widely circulated
+  reverse-engineering of UIKit's continuous rounded rect (PaintCode, iOS 7 era). They are a community measurement,
+  not an Apple specification. Figma's "Desperately seeking squircles" (2018) explains why the shape isn't a true
+  superellipse.
+- **Screenshot measurements** (`research/corner-research.md`) of iOS 26 screens, including the Piru app and T3 Code,
+  supplied by the user for analysis. No screenshots or app artwork are included in the skill.
+
 This skill is independent and not affiliated with or endorsed by Apple. "Apple", "Liquid Glass", "SF Symbols",
 "iPhone", "iPad", "Mac", "Apple Watch", "Apple TV", "Apple Vision Pro" and related names are trademarks of Apple Inc.
 

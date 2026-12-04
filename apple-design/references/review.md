@@ -96,6 +96,7 @@ the condition that fails it.
   colour carries meaning; no pre-2025 hexes; brand colour in content, not bars. `[color]`
 - **Type:** system text styles; hierarchy by size and weight; few typefaces; custom fonts scale. `[typography]`
 - **Layout:** alignment, grouping, consistent spacing, progressive disclosure; concentric nested corners. `[layout]`
+- **Shape:** continuous corners on every rounded rectangle; capsules or circles for floating controls; nested radius = parent − inset; glass with a lit edge, not a uniform border; content cards opaque (lit surface), not blurred. `[app-icons; shape.md]`
 - **Icons:** one family, SF Symbols on Apple platforms, weight matched to text, standard glyphs for standard actions.
   `[icons; sf-symbols]`
 - **Buttons:** one or two prominent buttons per view at most, on the most likely action; style, not size, marks the

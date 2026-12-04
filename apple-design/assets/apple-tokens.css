@@ -255,10 +255,13 @@
   box-shadow: 0 0 0 .5px var(--lit-edge);
 }
 .surface-lit > * { position: relative; z-index: 1; }
-/* Recessed capsule tag ("oral", "Beta", "3 new"): a tint at low alpha + tinted text. Text colour must pass 4.5:1. */
+/* Recessed capsule tag ("oral", "Beta", "3 new"): a tint at low alpha + tinted text. Text colour must pass 4.5:1:
+   --tint-text is not enough on its own tint (light: #1A66E6 on the 18 % blue measures 4.00:1), so tags default to a
+   darker text (light #1559C9 = 4.95:1; dark #3AA5FF = 5.58:1 on the tinted dark card) [judgment, scripts/contrast.py]. */
+:root { --tag-text-default: light-dark(#1559C9, #3AA5FF); }
 .tag {
   display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 .625rem; border-radius: var(--radius-capsule);
-  background: color-mix(in srgb, var(--tag-tint, var(--tint)) 18%, transparent); color: var(--tag-text, var(--tint-text));
+  background: color-mix(in srgb, var(--tag-tint, var(--tint)) 18%, transparent); color: var(--tag-text, var(--tag-text-default));
   font-size: var(--text-subhead-size); font-weight: 600;
 }
 

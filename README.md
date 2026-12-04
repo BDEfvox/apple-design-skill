@@ -14,7 +14,7 @@ review screenshots, mockups and UI code.
 | Path | What |
 |---|---|
 | `apple-design/SKILL.md` | The router: framing, modes (Design, Build, Review, Adapt, Explain), Apple's core rules, routing table, workflows, done-gate |
-| `apple-design/references/` | 28 decision-oriented references (~7.7k lines): Liquid Glass, colour, type, layout, motion, icons, accessibility, writing, navigation, components, patterns, system experiences, inputs, each platform, SwiftUI, web, review, anti-patterns, talks. Every rule is tagged `[slug]` (HIG page), `[talk]`, `[apple-docs]` or `[judgment]` |
+| `apple-design/references/` | 29 decision-oriented references (~7.9k lines): Liquid Glass, shape (continuous corners, concentric radii, surfaces), colour, type, layout, motion, icons, accessibility, writing, navigation, components, patterns, system experiences, inputs, each platform, SwiftUI, web, review, anti-patterns, talks. Every rule is tagged `[slug]` (HIG page), `[talk]`, `[apple-docs]` or `[judgment]` |
 | `apple-design/scripts/hig.py` | Reads the live HIG: `get`, `search`, `index`, `changes --since`, `dump` |
 | `apple-design/scripts/apple_api.py` | Checks API names against Apple's docs: `check <name>`, `search`, `info <path>` (availability) |
 | `apple-design/scripts/contrast.py` | Contrast checker with Apple's system colours built in |

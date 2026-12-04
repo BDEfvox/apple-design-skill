@@ -12,7 +12,7 @@ Use this file to decide where glass goes, which variant, how bars, sidebars and 
 - Variants: regular vs clear
 - Standard materials (content layer)
 - Scroll edge effects
-- Shape: capsule, concentric, fallback radius
+- Shape: continuous corners, capsule, concentric, fallback radius
 - Bars: tab bar, toolbar, search, sidebar, sheets
 - Liquid Glass colour
 - System settings and accessibility
@@ -115,9 +115,11 @@ A blur-and-fade at the edge of a scroll view that keeps floating bars and contro
 
 **Build:** SwiftUI `scrollEdgeEffectStyle`; UIKit `UIScrollEdgeEffect.Style` (`.hard`); AppKit `NSScrollEdgeEffectStyle`.
 
-## Shape: capsule, concentric, fallback radius
+## Shape: continuous corners, capsule, concentric, fallback radius
 
-Corners follow the hardware bezel. Shapes nest by aligning radii and margins around a shared centre. `[talk: Get to know the new design system, 2025]`
+Full treatment, with radii, screen anatomies and web code: **`shape.md`**. Corners follow the hardware bezel. Shapes nest by aligning radii and margins around a shared centre. `[talk: Get to know the new design system, 2025]`
+
+- **Every rounded rectangle uses the continuous ("squircle") corner, not a quarter circle.** App icon masks "precisely match the curvature of other rounded interface elements throughout the system and the bezel" `[app-icons]`; SwiftUI shapes default to `.continuous` `[apple-docs]`; UIKit layers need `cornerCurve = .continuous`; on the web use `corner-shape: superellipse(1.38)` at 1.24 × r (see `shape.md` §7). 
 
 | Shape | Radius | Use |
 |---|---|---|
@@ -136,7 +138,7 @@ Corners follow the hardware bezel. Shapes nest by aligning radii and margins aro
 
 **macOS control shapes.** Bordered buttons are capsule by default in the new design; Mini, Small and Medium keep rounded rectangles for density (inspectors, compact panels); Large uses a capsule; X-Large is new and meant for emphasis in spacious areas. `[talk: Get to know the new design system, 2025]` `[talk: Build a SwiftUI app with the new design, 2025]`
 
-**Build:** SwiftUI `ConcentricRectangle` (and `containerConcentric` corners) `[apple-docs]`; UIKit `cornerConfiguration` (default for glass is a capsule; `.containerRelative` nests); AppKit override `cornerConfiguration` returning `NSViewCornerConfiguration?`, with `.containerConcentric` on `NSViewCornerRadius` plus a minimum value so every corner stays rounded, or `uniformCorners` for equal radii.
+**Build:** SwiftUI `ConcentricRectangle(corners: .concentric(minimum: .fixed(12)), isUniform: true)`, `containerShape(_:)`, `RoundedRectangle`/`.rect(cornerRadius:)` (continuous by default) `[apple-docs]`; UIKit `cornerConfiguration` (default for glass is a capsule; `.corners(radius: .containerConcentric(minimum:))` nests; the talk's "containerRelative" is SwiftUI-only), `layer.cornerCurve = .continuous`; AppKit override `cornerConfiguration` returning `NSViewCornerConfiguration?`, with `.containerConcentric` on `NSViewCornerRadius` plus a minimum value so every corner stays rounded, or `uniformCorners` for equal radii.
 
 ## Bars: tab bar, toolbar, search, sidebar, sheets
 
@@ -301,7 +303,7 @@ Names come from the HIG pages and WWDC transcripts above and were checked agains
 | Interactive glass | `Glass.interactive(_:)`, e.g. `.glassEffect(.regular.interactive())` | `isInteractive` | interactive (macOS, *spoken*) |
 | Button styles | `.buttonStyle(.glass)`, `.buttonStyle(.glassProminent)` | `UIButton.Configuration` `.glass()`, `.prominentGlass()` | Large capsule, X-Large size (*spoken*) |
 | Control size and shape | `controlSize` (incl. `.extraLarge`); `buttonBorderShape(_:)` | — | — |
-| Concentric corners | `ConcentricRectangle`, `containerConcentric` corners | `cornerConfiguration`, `.containerRelative` | `cornerConfiguration` → `NSViewCornerConfiguration?`, `NSViewCornerRadius` `.containerConcentric`, `uniformCorners` |
+| Concentric corners | `ConcentricRectangle`, `Edge.Corner.Style.concentric(minimum:)`, `containerShape(_:)` | `cornerConfiguration`, `UICornerRadius.containerConcentric(minimum:)` | `cornerConfiguration` → `NSViewCornerConfiguration?`, `NSViewCornerRadius` `.containerConcentric`, `uniformCorners` |
 | Scroll edge | `scrollEdgeEffectStyle`; type `ScrollEdgeEffectStyle` (`automatic`) | `UIScrollEdgeEffect.Style` (`.hard`, `.automatic`); `UIScrollEdgeElementContainerInteraction` | `NSScrollEdgeEffectStyle` |
 | Background extension | `backgroundExtensionEffect()` | `UIBackgroundExtensionView` (`contentView`, `automaticallyPlacesContentView`) | — |
 | Tab bar | `TabView`, `sidebarAdaptable`, `tabBarOnly`, `tabBarMinimizeBehavior` (`onScrollDown`), `tabViewBottomAccessory`, `tabViewBottomAccessoryPlacement`, `TabViewCustomization`; `Tab(role: .search)`; `TabRole.prominent` (2026); `searchToolbarBehavior` | `UITabBarController`, `tabBarMinimizeBehavior` (`.onScrollDown`), `UITabAccessory` + `bottomAccessory`, `tabAccessoryEnvironment`, `UITab`, `UITabGroup`, `automaticallyActivatesSearch`; 2026: `sidebar.preferredPlacement`, `sidebar.isAvailable`, `prominentTabIdentifier` | — |
@@ -324,6 +326,9 @@ Names come from the HIG pages and WWDC transcripts above and were checked agains
 - Tinting every control; colouring labels over colourful content. `[color]`
 - Hand-drawn dividers under bars instead of a scroll edge effect; two stacked edge effects; edge effect with nothing floating above. `[scroll-views]`
 - Fixed corner radii everywhere so nested shapes look pinched. `[talk: Get to know the new design system, 2025]`
+- Quarter-circle corners (CSS `border-radius` alone, `layer.cornerRadius` without `cornerCurve`, SwiftUI `.cornerRadius()`), or `corner-shape: squircle` at the same radius (too square). See `shape.md`. `[app-icons]` `[judgment]`
+- Glass drawn with a uniform white border. Real glass has a lit edge: bright top and bottom rim, dim sides, a dark outer hairline in dark mode. `[judgment, measured]`
+- Backdrop blur on content cards to get the "glass pill" look. Use an opaque lit surface (fill + lit edge), as `shape.md` §4 shows. `[materials]`
 - Four-or-five tabs "because HIG says so": the current HIG gives no fixed tab count. `[tab-bars]`
 - Screen-specific actions (checkout) in the tab bar accessory. `[talk: Get to know the new design system, 2025]`
 - Grouping a text-labelled toolbar button with an icon button in one glass group. `[toolbars]`

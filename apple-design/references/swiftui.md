@@ -108,7 +108,8 @@ Columns: SwiftUI | UIKit | AppKit | notes. "—" means no name in the inputs.
 | Disable glass conditionally | the `.identity` glass style `[apple-docs]` | set `effect` to `nil` | — | Prefer `nil` over alpha in UIKit. `[talk: Build a UIKit app with the new design, 2025]` |
 | Scroll edge | `scrollEdgeEffectStyle`; `ScrollEdgeEffectStyle.automatic` | `UIScrollEdgeEffect.Style`; `UIScrollEdgeElementContainerInteraction` | `NSScrollEdgeEffectStyle` | One per view; only when floating UI overlaps scrolling content. `[scroll-views]` |
 | Background extension | `backgroundExtensionEffect()` | `UIBackgroundExtensionView` | — | Hero images; text as a sibling, not inside. `[sidebars]` `[layout]` |
-| Concentric corners | `ConcentricRectangle` `[apple-docs]` | `cornerConfiguration` (`.containerRelative`) | `cornerConfiguration` → `NSViewCornerConfiguration?`; `.containerConcentric`; `uniformCorners` | `[talk: Build a UIKit app with the new design, 2025]` `[talk: Modernize your AppKit app, 2026]` |
+| Continuous corners | `RoundedRectangle(cornerRadius:)`, `.rect(cornerRadius:)`, `Capsule()` (all `.continuous` by default); `.clipShape(.rect(cornerRadius:))` (`.cornerRadius(_:)` deprecated 27.3) `[apple-docs]` | `layer.cornerCurve = .continuous` (default circular); `cornerConfiguration` | `cornerConfiguration` | Never pass `style: .circular`. `shape.md` |
+| Concentric corners | `ConcentricRectangle(corners: .concentric(minimum: .fixed(12)), isUniform: true)`, `containerShape(_:)`, `ContainerRelativeShape` `[apple-docs]` | `cornerConfiguration = .corners(radius: .containerConcentric(minimum:))` (the talk's "containerRelative" is SwiftUI-only) | `cornerConfiguration` → `NSViewCornerConfiguration?`; `.containerConcentric`; `uniformCorners` | `[talk: Build a UIKit app with the new design, 2025]` `[talk: Modernize your AppKit app, 2026]` `[apple-docs]` |
 
 ### SF Symbols and motion
 
@@ -364,7 +365,7 @@ Order matters: later steps assume the earlier ones. `[community: haider-nawaz]` 
 3. **Group toolbar items.** `ToolbarItemGroup`, `ToolbarSpacer(.fixed)` between related and unrelated groups, `sharedBackgroundVisibility` for an avatar-style item, one prominent trailing action, at most three groups. `[toolbars]`
 4. **Adopt structure containers.** `TabView` with `tabBarMinimizeBehavior(.onScrollDown)` and `tabViewBottomAccessory` for persistent content; `searchable` on `NavigationSplitView`, or a search-role tab; `backgroundExtensionEffect()` on hero images.
 5. **Adopt glass containers for custom controls only.** Floating, top-level controls: `glassEffect`, grouped in one `GlassEffectContainer`, `glassEffectID` with a namespace (`@Namespace` `[apple-docs]`) for morphs, `.interactive` for tappable custom controls. No glass in the content layer.
-6. **Fix shapes.** Concentric corners for nested shapes; capsule on phone layouts with extra margin; fallback radius for dual-use components. `[talk: Get to know the new design system, 2025]`
+6. **Fix shapes.** Continuous corners everywhere (`layer.cornerCurve = .continuous` in UIKit; replace `.cornerRadius()` with `.clipShape(.rect(cornerRadius:))`); concentric corners for nested shapes; capsule on phone layouts with extra margin; fallback radius for dual-use components. `[talk: Get to know the new design system, 2025]` `[apple-docs]`
 7. **Replace icon-colouring habits.** Icons are monochrome in toolbars; `tint` only for meaning.
 8. **Add fallbacks** with `#available` for every glass API if the target is below 26.
 9. **Test accessibility settings:** Reduce Transparency, Increase Contrast, Reduce Motion, Dark Mode, largest Dynamic Type, VoiceOver (see Verify). `[talk: Meet Liquid Glass, 2025]`
