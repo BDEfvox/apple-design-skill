@@ -14,3 +14,4 @@ a:focus { outline: none; } /* expect: WB003 */
 .card .actions { opacity: 0; } /* expect: WB013 */
 .card:hover .actions { opacity: 1; }
 .muted { color: #999; background: #fff; } /* expect: WB014 */
+.panel { border-radius: 16px; } /* expect: WB015 */

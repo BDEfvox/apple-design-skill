@@ -83,7 +83,7 @@ Concepts, exact values and Dark Mode rules: see `color.md`. Web specifics:
 - **One accent.** `--tint` drives interactive elements only; status colours (green/red/orange) mean status only. Avoid accent-coloured labels on glass over colourful content; prefer monochrome labels there. `[buttons]` `[color]`
 - **Dark mode is its own palette**, not inverted light: elevated surfaces get lighter (`--background` → `--secondary-background` → `--tertiary-background`), shadows nearly vanish, separators are translucent. Test both. `[dark-mode]`
 - **Increased contrast:** respond to `prefers-contrast: more` (done in the tokens: IC colour column, stronger separators, solid instead of glass). **Forced colours:** add `@media (forced-colors: active)` rules: system colours, visible borders on controls, keep focus outlines (done for glass in the tokens). `[accessibility]` `[judgment]`
-- **Verify with** `python3 scripts/contrast.py <fg> <bg>`; run `python3 scripts/audit.py <path>` for web findings (WB001–WB014).
+- **Verify with** `python3 scripts/contrast.py <fg> <bg>`; run `python3 scripts/audit.py <path>` for web findings (WB001–WB015).
 
 ## 4. Materials and glass on the web
 
@@ -97,17 +97,28 @@ Concepts (layers, regular vs clear, concentric shapes, scroll edge effects, bran
 - **Prefer monochrome labels on glass.** Tinted/accent text over colourful backdrops loses contrast; the one prominent action gets a *solid* tint fill, not tinted glass. `[buttons]` `[judgment]`
 - **Content-layer translucency is different.** `.material-ultrathin|thin|regular|thick` are for sidebars, popovers and panels *behind content*; they aren't Liquid Glass and the alphas are `[judgment]`. `[materials]`
 
-**The recipe** (`.glass` in the tokens):
+**The recipe** (`.glass` in the tokens). What sells it is the **lit edge**: a 1 px rim, bright along the top and bottom and nearly invisible on the sides, with a faint sheen just inside. A uniform white border reads as "frosted panel". In dark mode the fill is mostly backdrop (a bar over black reads #1B1B1B), with a dark hairline outside. `[judgment] (measured from iOS 26 screenshots; shape.md §4)`
 ```css
 .glass {
-  background: var(--glass-bg);                       /* ~55–60 % white (light) / dark grey (dark) */
+  position: relative;
+  border-radius: 999px;                              /* capsule groups, circles for one icon; .squircle for containers */
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);        /* keep BOTH prefixes: Safari needs -webkit- */
-  box-shadow: inset 0 0 0 .5px var(--glass-rim), inset 0 1px 0 var(--glass-rim), var(--glass-shadow);
-  border-radius: 999px;                              /* capsule for controls; concentric for containers */
+  background: linear-gradient(var(--glass-sheen), transparent 32%, transparent 70%, var(--glass-sheen)) padding-box,
+              var(--glass-bg);
+  box-shadow: 0 0 0 .5px var(--glass-edge), 0 8px 28px var(--glass-shadow-color);
+}
+.glass::before {                                     /* the lit edge: a masked ring that follows radius AND corner-shape */
+  content: ""; position: absolute; inset: 0; pointer-events: none; padding: 1px;
+  border-radius: inherit; corner-shape: inherit;
+  background: linear-gradient(var(--glass-rim-hi), var(--glass-rim-lo) 30%, var(--glass-rim-lo) 70%, var(--glass-rim-hi));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
 }
 ```
 CSS cannot reproduce the lensing (edge refraction, light that reacts to motion) of real Liquid Glass; this is an approximation for small floating controls. Say so in comments; don't present it as "Liquid Glass".
+
+**Glassy content cards without glass.** For cards that should look like Piru's "glass pills" (tinted, lit, sitting in a panel), use `.surface-lit` inside `.panel`: an opaque fill tinted 6–8 % with `--lit-tint`, the same lit edge, continuous corners concentric with the panel, and `.tag` capsules inside. There's no backdrop-filter, so it is legal in the content layer and cheap to scroll. A selected item inside a glass group is `.glass-selected`, a recessed fill, never a second glass pill. `[materials]` `[talk: Meet Liquid Glass, 2025]` `[judgment]`
 
 **Fallbacks (separate causes, separate queries).** `[judgment]` (fallback trio idea from xenitV1, rewritten)
 - `@supports not (backdrop-filter: blur(1px))` → opaque grey surface.
@@ -138,8 +149,9 @@ Concepts (margins, safe areas, size classes, grids): see `layout.md`, `navigatio
   Don't key layout off user-agent or "isMobile"; key it off available width. `[layout]` `[sidebars]` `[tab-bars]` `[judgment]`
 - **Tab bar:** no fixed tab count in the current HIG ("use the appropriate number of tabs", avoid an overflow "More"). Search can be a tab; tab bars can minimise on scroll. Don't cite "3–5 tabs max". `[tab-bars]`
 - **Sidebar:** top-level sections, short labels, optional icon colours; collapsible on narrow. `[sidebars]`
-- **Inset-grouped lists: one unified surface with hairline separators, not a stack of bordered cards.** Rounded container (`--radius-md`), rows share one background, separators start after the icon/text edge, last row has none. Fragmented bordered cards are the single most common "AI dashboard" tell. `[judgment]` (naplesblue; matches iOS grouped lists)
-- **Concentric corners:** inner radius = outer radius − inset (`.concentric`, with `--radius-container` and `--inset`; clamp with `max()` so tiny insets don't go square). Controls on glass use `--radius-capsule`. Named radii (`--radius-sm|md|lg|xl` = 8, 12, 20, 26) are `[judgment]`. See `liquid-glass.md`.
+- **Inset-grouped lists: one unified surface with hairline separators, not a stack of bordered cards.** Rounded container (`--radius-lg`, continuous), rows share one background, separators start after the icon/text edge, last row has none. Fragmented bordered cards are the single most common "AI dashboard" tell. `[judgment]` (naplesblue; matches iOS grouped lists)
+- **Continuous corners:** plain `border-radius` draws quarter circles; Apple's corners are continuous. Use `.squircle` with `--r` (the Apple-equivalent radius). Inside `@supports (corner-shape: superellipse(2))` it becomes `corner-shape: superellipse(1.38)` at `1.24 × r`, the measured match to Apple's curve. The bare `squircle` keyword at the same radius is 19 % off (too square). Capsules (`999px`) stay round. Support: Chrome/Edge 139+, Firefox 164+, Safari 27.3+ (caniuse, Dec 2026); others fall back to round corners at the right size. See `shape.md` §7. `[app-icons]` `[judgment] (measured)`
+- **Concentric corners:** inner radius = outer radius − inset (`.concentric`, with `--radius-container` and `--inset`; clamp with `max()` so tiny insets don't go square). Subtract first, then scale for the curve. Controls on glass use `--radius-capsule`. Named radii (`--radius-xs|sm|md|lg|xl|2xl` = 6, 10, 14, 20, 28, 38) are `[judgment]`, anchored on measured iOS 26 screens. See `shape.md` §3.
 - **Content first.** Let content extend under bars (sticky bars over scrolling content); don't box the page in a card. `[layout]`
 - **Page widths:** apps fill the window with a readable content column (about 44 rem in `reference.html`); marketing pages use a wider hero with a narrower text column. `[judgment]`
 
@@ -275,6 +287,11 @@ Vocabulary map (web → native idiom): *card/panel* → grouped list or inset gr
 | `@font-face` of SF files | Licence violation (audit WB010) | System stack |
 | Blanket `letter-spacing: -0.02em` | Tracking varies with size `[typography]` | Per-style tracking from the tokens |
 | Centre-aligned everything, huge rounded corners everywhere | Not concentric, not Apple | Align to grid; concentric radii |
+| `border-radius` alone on cards, tiles, sheets | Quarter-circle corners: a visible kink where Apple's curve is continuous (audit WB015) | `.squircle` / `corner-shape: superellipse(1.38)` at 1.24 × r |
+| `corner-shape: squircle` at the existing radius | 19 % too square compared with Apple's curve | `superellipse(1.38)` with the radius × 1.24 |
+| One radius on every box, nested or not | Pinched corners; looks templated | Capsules/circles float; nested radius = parent − inset |
+| Glass with a uniform 1 px white border, white frost in dark mode | "Frosted panel", not Liquid Glass | Lit edge (bright top and bottom, dim sides), dark hairline, mostly-backdrop fill |
+| `backdrop-filter` on content cards for a "glass pill" look | Glass in the content layer `[materials]`; costly on scroll | `.surface-lit` (opaque tinted fill + lit edge) |
 | `user-scalable=no`, px font sizes | Blocks zoom / text scaling | rem, allow zoom |
 | Sheets/alerts that cannot be dismissed by keyboard | Focus trap | `<dialog>` + Escape |
 | Motion on every element; bounce everywhere | Calls attention to itself `[motion]` | Smooth springs; motion only for state |
@@ -290,14 +307,15 @@ Vocabulary map (web → native idiom): *card/panel* → grouped list or inset gr
 | System colours | `--system-red … --system-brown`, `--system-gray … --system-gray6` |
 | Semantic | `--label`, `--secondary-label`, `--tertiary-label`, `--quaternary-label`, `--background`, `--secondary-background`, `--tertiary-background`, `--grouped-background`, `--secondary-grouped-background`, `--tertiary-grouped-background`, `--separator`, `--opaque-separator`, `--fill`…`--quaternary-fill`, `--link`, `--placeholder`, `--tint`, `--tint-text`, `--tint-fill`, `--on-tint`, `--destructive` |
 | Materials | `--material-ultrathin|thin|regular|thick`, `--material-blur`, `.material-*` |
-| Glass | `.glass`, `.glass-clear`, `.glass-dim` (35 %), `--glass-*` |
-| Shape | `--radius-capsule`, `--radius-container`, `--inset`, `.concentric`, `--radius-sm|md|lg|xl` |
+| Glass | `.glass`, `.glass-clear`, `.glass-dim` (35 %), `.glass-selected`, `--glass-*` (`--glass-rim-hi|lo`, `--glass-sheen`, `--glass-edge`) |
+| Lit surfaces (content) | `.panel`, `.surface-lit` (`--lit-tint`), `.tag` (`--tag-tint`, `--tag-text`) |
+| Shape | `.squircle` (`--r`), `.concentric` (`--radius-container`, `--inset`), `--squircle-k` (1.38), `--squircle-scale` (1.24), `--radius-capsule`, `--radius-xs|sm|md|lg|xl|2xl` |
 | Spacing | `--space-1…10`, `--target-min` (44 px), `--margin-compact|regular`, `--safe-*`, `.safe-pad`, `.touch-target` |
 | Motion | `--ease-spring-smooth|snappy|bouncy`, `--duration-quick|base` |
 | Focus | `--focus-ring`, base `:focus-visible` rule |
 
 **Measured text-token contrast** (`scripts/contrast.py`, HIG minimum 4.5:1 up to 17 pt): `--secondary-label` 6.33 (white) / 5.88 (gray 6) light, 6.36 (black) / 5.27 (#2C2C2E) dark · `--tertiary-label` 5.02 / 4.72 light, 5.22 (#1C1C1E) / 4.68 (#2C2C2E) dark · `--tint-text` 5.14 / 4.60 light, 8.01 (black) / 5.31 (#2C2C2E) dark · `--destructive` 5.16 / 4.63 light, 4.74 (#2C2C2E) dark · white on `--tint-fill` 4.81.
 
-**Not verifiable from the HIG snapshot:** label/fill/separator alphas (UIKit values), iOS layout margins, glass alphas and blur radii, rim width, press-state scale, spring parameter values, Safari's tracking behaviour, and framework option names in §12. Verify before stating them as Apple's.
+**Not verifiable from the HIG snapshot:** label/fill/separator alphas (UIKit values), iOS layout margins, glass alphas and blur radii, rim width and colours, the superellipse fit (based on a community reverse-engineering of UIKit's curve), press-state scale, spring parameter values, Safari's tracking behaviour, and framework option names in §12. Verify before stating them as Apple's.
 
 Related: `liquid-glass.md`, `color.md`, `typography.md`, `layout.md`, `motion-haptics.md`, `accessibility-inclusion.md`, `anti-patterns.md`, `review.md`.

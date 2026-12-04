@@ -28,6 +28,7 @@ Most training data and public examples show iOS 7–18. Since June 2025 these re
 | Hairline under every bar; drop shadow under the nav bar | Scroll edge effect — only where floating UI overlaps scrolling content | `[scroll-views]` |
 | Full-width rectangular buttons glued to screen edges | Capsules with margin from the edge; concentric shapes when nested | `[talk: Get to know the new design system, 2025]` |
 | Arbitrary radii on nested elements ("pinched" corners) | Inner radius = outer radius minus padding | `[talk: Get to know the new design system, 2025]` |
+| Quarter-circle corners (plain CSS `border-radius`, UIKit layers without `cornerCurve`) | Continuous corners everywhere; web: `corner-shape: superellipse(1.38)` at 1.24 × r (`shape.md`) | `[app-icons]` `[apple-docs]` |
 | Search bar always parked under the large title on iPhone | Search tab, or search in a toolbar (often the bottom) | `[search-fields]` |
 | Tinted icons everywhere in toolbars | Monochrome bar items; tint only the primary action | `[color; toolbars]` |
 | Flat single-layer app icon | Layered icon with default, dark, clear and tinted variants | `[app-icons]` |
@@ -56,6 +57,8 @@ designs feel generic. `[judgment]` throughout unless tagged.
 | Cliché | Instead |
 |---|---|
 | **Glass everywhere** — frosted cards, frosted panels, frosted page backgrounds ("glassmorphism") | Glass only for the floating control layer; content on solid or standard-material surfaces `[materials]` |
+| **Frosted-pane glass** — white 20 % fill, uniform 1 px white border, big blur, square-ish corners | Lit edge (bright top and bottom, dim sides), dark outer hairline, mostly-backdrop fill, capsule or circle shape (`shape.md` §4) `[judgment] (measured)` |
+| **Card soup with one radius** — every box 12 px, nested boxes 12 px, buttons 12 px | Capsules and circles float; continuous rounded rectangles hold content; nested radius = parent − inset `[talk: Get to know the new design system, 2025]` |
 | **Fragmented cards** — every item in its own bordered, tinted card, often with a coloured left bar | One grouped surface with separators (inset grouped list); cards only for truly independent objects |
 | **Gradient text, purple-to-blue gradient heroes, neon glows** | Solid colour type; one accent; imagery from the product |
 | **The three-up feature grid** of identical icon + title + blurb cards | Show the actual product; vary scale and rhythm; one idea per section |

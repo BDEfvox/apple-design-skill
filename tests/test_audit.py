@@ -62,7 +62,7 @@ class FixtureTests(unittest.TestCase):
                 rules |= {r for _, r in expected(os.path.join(FIX, name))}
         _, out, _ = run("--list-rules")
         all_rules = set(re.findall(r"^([SW][WB]\d{3})", out, re.M))
-        self.assertEqual(len(all_rules), 30)
+        self.assertEqual(len(all_rules), 34)
         self.assertEqual(all_rules - rules, set())
 
     def test_good_fixtures_are_clean(self):
@@ -165,6 +165,52 @@ class ContrastRuleTests(unittest.TestCase):
 
     def test_rgb_colours(self):
         self.assertEqual(len(self.wb014(".a { color: rgb(200,200,200); background-color: rgb(255,255,255); }")), 1)
+
+
+class CornerRuleTests(unittest.TestCase):
+    def lines(self, name, text, rule):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, name)
+            with open(p, "w") as fh:
+                fh.write(text)
+            return [f["line"] for f in audit(p, "--rules", rule)]
+
+    def test_continuous_and_lookalikes_are_clean(self):
+        swift = ("a.layer.cornerRadius = 12\na.layer.cornerCurve = .continuous\n"
+                 "let s = RoundedRectangle(cornerRadius: 8)\n")
+        for rule in ("SW017", "SW018", "SW019"):
+            self.assertEqual(self.lines("t.swift", swift, rule), [], rule)
+
+    def test_layer_radius_zero_and_comparison(self):
+        swift = ("layer.cornerRadius = 0\nlayer.cornerRadius = 0.0\nif layer.cornerRadius == 8 {}\n"
+                 "layer.cornerRadius = 0.5\n")
+        self.assertEqual(self.lines("t.swift", swift, "SW019"), [4])
+
+    def test_circular_forms(self):
+        swift = "v.layer.cornerCurve = .circular\nlet s = RoundedCornerStyle.circular\n"
+        self.assertEqual(self.lines("t.swift", swift, "SW018"), [1, 2])
+
+    def test_radius_values_skipped(self):
+        for val in ("8px", "201px", "999px", "50%", "1em", "var(--r)", "calc(12px + 2px)", "12px 12px",
+                    "16px / 8px"):
+            self.assertEqual(self.lines("t.css", ".a { border-radius: %s; }\n" % val, "WB015"), [], val)
+        self.assertEqual(self.lines("t.css", "/* border-radius: 16px; */\n", "WB015"), [])
+
+    def test_radius_bounds_and_forms(self):
+        css = ".a { border-radius: 12px }\n.b { border-radius: 200px !important; }\n"
+        self.assertEqual(self.lines("t.css", css, "WB015"), [1, 2])
+        self.assertEqual(self.lines("t.tsx", "const a = { borderRadius: '20px' };\n", "WB015"), [1])
+        self.assertEqual(self.lines("t.html", '<div style="border-radius:16px"></div>\n', "WB015"), [1])
+
+    def test_corner_shape_suppresses(self):
+        css = ".a { border-radius: 16px; }\n.b { corner-shape: superellipse(1.38); }\n"
+        self.assertEqual(self.lines("t.css", css, "WB015"), [])
+        js = "const a = { borderRadius: 16, cornerShape: 'squircle' };\n"
+        self.assertEqual(self.lines("t.tsx", js, "WB015"), [])
+
+    def test_radius_capped_at_three(self):
+        css = ".a { border-radius: 16px; }\n" * 5
+        self.assertEqual(self.lines("t.css", css, "WB015"), [1, 2, 3])
 
 
 if __name__ == "__main__":

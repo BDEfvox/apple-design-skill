@@ -68,7 +68,10 @@ that holds the detail and the numbers.
 - Colour: semantic and system colours that adapt to light, dark and increased contrast; one tint for interactivity;
   colour means something. Current (2025+) system blue is `#0088FF`. Default tints fail 4.5:1 as small text on
   white — use the increased-contrast variant or a label colour for small coloured text. → `color.md`
-- Shapes: nested corners concentric with their container; capsules for standalone controls. → `liquid-glass.md`
+- Shapes: every rounded rectangle uses Apple's **continuous** corner (squircle), never a quarter circle; circles
+  for single icon buttons, capsules for standalone controls, groups, chips and tab bars; nested radius = parent radius
+  − inset. Glass has a lit edge (bright top and bottom rim, dim sides), not a uniform border; content cards that
+  should look glassy are opaque lit surfaces, not blurred glass. → `shape.md`
 - Icons: SF Symbols on Apple platforms, matched to adjacent text weight; one icon family; no emoji as icons.
   → `icons-symbols-imagery.md`
 - Layout: alignment, grouping and generous, consistent spacing; adapt by available size (size classes), never by
@@ -96,7 +99,8 @@ Load the references the task touches — usually 3 to 7 files, never the whole f
 | The work involves | Read |
 |---|---|
 | Any new design, or deciding what "Apple-like" means here | `principles.md`, then the platform file |
-| Glass, blur, translucent bars, the 2025 look, adopting iOS 26/27 | `liquid-glass.md`, `whats-new.md` |
+| Glass, blur, translucent bars, the 2025 look, adopting iOS 26/27 | `liquid-glass.md`, `shape.md`, `whats-new.md` |
+| Anything rounded: corners, cards, pills, tiles, nested radii, "squircles", glassy cards | `shape.md` |
 | App structure: tabs, sidebars, split views, toolbars, search, modality | `navigation-structure.md` |
 | Buttons, menus, sheets, alerts, popovers, windows, scroll views | `components-actions-presentation.md` |
 | Forms, pickers, toggles, text fields, lists, tables, collections, charts, progress | `components-input-content-status.md` |
@@ -134,7 +138,8 @@ Not covered in depth? `python3 scripts/hig.py search <topic>` then `hig.py get <
      values, contrast checked with `scripts/contrast.py`.
    - *Type*: the Dynamic Type styles you'll use for each role; any custom display face and where it may appear.
    - *Layout*: margins, spacing scale, grouping, how it reflows from compact to regular width (ASCII sketch).
-   - *Materials and shape*: what floats on glass, what sits in content; corner strategy (concentric/capsule).
+   - *Materials and shape*: what floats on glass, what sits in content (lit surface or plain fill); the radius chain
+     from the outermost curve inward (continuous corners, capsules, concentric insets).
    - *Motion*: the one or two transitions that matter; springs; the Reduce Motion fallback.
    - *Signature*: the single detail this product will be remembered by, rooted in its subject — or a deliberate
      decision that a quiet utility needs none.
@@ -170,7 +175,8 @@ Sources: `slug › heading` for each rule relied on; [judgment] for the rest
   transcripts and older examples sometimes misspell new APIs — a 2026 talk says "toolbarMinimizeBehavior"; the real
   API is `toolbarMinimizationBehavior(_:for:)`).
 - **Web and cross-platform** — read `web.md`; start from `assets/apple-tokens.css` (system font stacks, the type
-  scale, the 2025 system colours with light/dark/increased-contrast values, materials with fallbacks, springs);
+  scale, the 2025 system colours with light/dark/increased-contrast values, materials with fallbacks, glass with a
+  lit edge, `.surface-lit` cards, continuous corners via `.squircle`, springs);
   compare your result with `assets/reference.html`. Never ship Apple's font files or the Apple logo; SF Symbols are
   licensed for Apple platforms only.
 - **Verify what you built**: run `python3 scripts/audit.py <paths>` (static HIG lint for Swift and web code) and fix
@@ -204,6 +210,7 @@ judgment. A strong design gets a short review that says why it's strong.
 - [ ] The screen's job is clear and every element serves it; nothing decorative survives that could go.
 - [ ] Navigation uses the platform's model; tabs don't act; the current location is always visible; every modal has an exit.
 - [ ] Liquid Glass (or blur) only on the floating functional layer; no glass on content; no custom bar backgrounds.
+- [ ] Rounded rectangles are continuous (web: `corner-shape` at 1.24 × r; UIKit: `cornerCurve`); floating controls are circles or capsules; nested radii = parent − inset.
 - [ ] Text uses text styles that scale; sizes at or above platform minimums; layout survives the largest text size.
 - [ ] Colours are semantic/system tokens with light and dark values; text contrast ≥ 4.5:1 (≥ 3:1 for 18 pt+ or bold) — computed, not guessed.
 - [ ] Hit targets meet the platform's size (touch 44×44 pt, visionOS 60×60, Mac default 28×28 / min 20×20, web 44 px); icon-only controls have accessible labels.
@@ -239,6 +246,6 @@ judgment. A strong design gets a short review that says why it's strong.
 | `scripts/apple_api.py` | Apple's API docs: `check <name>` (exists? exact signature), `search <text>`, `info <doc path>` (availability, deprecation) |
 | `scripts/contrast.py` | Contrast ratios vs HIG/WCAG, with Apple's system colours built in (`blue`, `blue/dark`, `blue/ic`) |
 | `scripts/audit.py` | Static HIG lint for Swift and web code (`--json`, `--min-severity`, `--list-rules`) |
-| `assets/apple-tokens.css` | Web design tokens: fonts, type scale, system colours (light/dark/increased contrast), materials, motion |
+| `assets/apple-tokens.css` | Web design tokens: fonts, type scale, system colours (light/dark/increased contrast), materials, glass with lit edge, lit surfaces, continuous-corner shapes, motion |
 | `assets/reference.html` | A living reference page built from the tokens — the visual target for web work |
 | `references/*.md` | The distilled guidance listed above |

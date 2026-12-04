@@ -7,6 +7,10 @@ export function Bad() {
   );
 }
 
+export const card = {
+  borderRadius: 16, // expect: WB015
+};
+
 export const viewport = {
   userScalable: false, // expect: WB002
 };
