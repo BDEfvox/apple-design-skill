@@ -165,6 +165,7 @@ Rules:
 - **Lit edge, not `border`.** Draw the rim as a masked `::before` ring (`padding: 1px`, vertical gradient bright → dim → bright, `mask-composite: exclude`) with `border-radius: inherit; corner-shape: inherit`. Don't use `border-image`, which ignores the radius. `.glass` and `.surface-lit` in the tokens do this.
 - **Exact SVG paths only for heroes.** A `clip-path: path()` built from Apple's curve is exact everywhere, but it clips shadows and needs recomputing on resize. Use it for one hero element at most, never for body UI. `[judgment]`
 - **Reduce Transparency / Increased Contrast / forced colours** drop the blur and the rim (the tokens do); the shape stays.
+- **React Native:** set `borderCurve: 'continuous'` next to `borderRadius` (iOS only; Android draws circular arcs). `[judgment, verify in the React Native docs]`
 
 ## 8. Mistakes and review checks
 

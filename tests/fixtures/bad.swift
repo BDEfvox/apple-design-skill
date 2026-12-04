@@ -55,6 +55,13 @@ struct BadView: View {
         _ = (f, u, l)
     }
 
+    func corners(view: UIView) {
+        _ = Text("a").cornerRadius(12) // expect: SW017
+        _ = RoundedRectangle(cornerRadius: 12, style: .circular) // expect: SW018
+        view.layer.cornerRadius = 12 // expect: SW019
+        view.layer.cornerRadius = 0
+    }
+
     func a() {}
 }
 

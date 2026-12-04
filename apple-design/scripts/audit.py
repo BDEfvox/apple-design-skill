@@ -78,6 +78,15 @@ _RULES = [
      ["layout", "split-views"]),
     ("SW016", "low", "Hamburger menu button.", "Prefer a tab bar or sidebar for top-level navigation.",
      ["tab-bars", "sidebars"]),
+    ("SW017", "low", "`.cornerRadius(_:)` is deprecated and draws quarter-circle corners.",
+     "Use .clipShape(.rect(cornerRadius: r)) (continuous by default) or ConcentricRectangle for nested shapes.",
+     ["materials"]),
+    ("SW018", "low", "Rounded shape forced to circular corners.",
+     "Drop `style: .circular`; Apple's rounded rectangles use continuous corners (the SwiftUI default).",
+     ["materials"]),
+    ("SW019", "low", "layer.cornerRadius without cornerCurve = .continuous; UIKit layers default to circular corners.",
+     "Set layer.cornerCurve = .continuous (iOS 13+), or on iOS 26+ use view.cornerConfiguration (UICornerConfiguration).",
+     ["materials"]),
     ("WB001", "high", "font-size below 11px.",
      "11 pt is the iOS minimum and 17 pt the default body size; use >= 11px and body about 17px.", ["typography"]),
     ("WB002", "high", "Viewport meta blocks zoom.", "Allow zoom (remove user-scalable=no / maximum-scale=1).",
@@ -109,6 +118,11 @@ _RULES = [
      ["pointing-devices"]),
     ("WB014", "high", "Text/background contrast below the HIG minimum.",
      "Raise contrast; check with scripts/contrast.py.", ["accessibility", "color"]),
+    ("WB015", "low",
+     "Rounded-rectangle border-radius with no corner-shape in the file; corners render as circular arcs, not Apple's continuous curve.",
+     "Add progressive enhancement: inside @supports (corner-shape: superellipse(2)) set corner-shape: superellipse(1.38) "
+     "and scale the radius by about 1.24 (see apple-tokens.css .squircle). Leave capsules (999px / 50%) round.",
+     ["materials"]),
 ]
 RULES = {r[0]: {"id": r[0], "severity": r[1], "message": r[2], "fix": r[3], "hig": r[4]} for r in _RULES}
 
@@ -240,12 +254,17 @@ class Ctx(object):
 
 BTN = re.compile(r"\bButton\s*[({]")
 TAP = re.compile(r"\.onTapGesture\b")
+RE_CORNER_MOD = re.compile(r"\.cornerRadius\s*\(")
+RE_CIRCULAR = re.compile(r"\bstyle:\s*\.circular\b|\bRoundedCornerStyle\.circular\b|\bcornerCurve\s*=\s*\.circular\b")
+# assignment (not ==) of anything but a literal zero
+RE_LAYER_RADIUS = re.compile(r"\.cornerRadius\s*=(?!=)(?!\s*(?:0(?:\.0+)?(?![\d.])|\.zero\b))")
 
 
 def scan_swift(c):
     lines = c.lines
     text = c.text
     has_metrics = "UIFontMetrics" in text
+    has_curve = "cornerCurve" in text
     has_reduce = re.search(r"ReduceMotion", text, re.I) is not None
     in_preview = False
     glass = []
@@ -313,6 +332,12 @@ def scan_swift(c):
             c.add("SW015", n)
         if "line.3.horizontal" in ln and btn_before(i):
             c.add("SW016", n)
+        if RE_CORNER_MOD.search(ln):
+            c.add("SW017", n)
+        if RE_CIRCULAR.search(ln):
+            c.add("SW018", n)
+        if not has_curve and RE_LAYER_RADIUS.search(ln):
+            c.add("SW019", n)
 
     # SW009: .glassEffect inside ForEach/List blocks, or more than 4 in one file
     depth, stack, pending = 0, [], None
@@ -389,6 +414,11 @@ RE_BG = re.compile(r"(?<![\w$@-])background(?:-color)?\s*:\s*" + COLOR_TOKEN)
 RE_BTN_SEL = re.compile(
     r"(?<![\w-])button(?![\w-])|\.btn|\[role=[\"']?button[\"']?\]|^a\.[\w-]|\.icon-button")
 RE_DIM = re.compile(r"(?<![\w-])(height|min-height|width)\s*:\s*(\d*\.?\d+)(px|rem|em)\b")
+# a single px length only: the lookahead rejects multi-value shorthands
+RE_RADIUS_CSS = re.compile(
+    r"""(?<![\w$@-])border-radius\s*:\s*(\d*\.?\d+)px(?=[ \t]*(?:!important[ \t]*)?(?:[;}"'\r\n]|$))""", re.I)
+RE_RADIUS_JS = re.compile(
+    r"""(?<![\w$-])borderRadius\s*:\s*(?:(\d+(?:\.\d+)?)|['"`](\d+(?:\.\d+)?)px['"`])(?=[ \t]*(?:[,}\r\n]|$))""")
 
 
 def px_of(val, unit):
@@ -494,6 +524,17 @@ def scan_web(c, shared, info):
     # WB007 once per file set, on the first stylesheet
     if shared["wb007_file"] == c.path and not shared["color_scheme"]:
         c.add("WB007", 1)
+
+    # WB015 circular-arc corners (first 3 per file)
+    # React Native's borderCurve: 'continuous' (iOS) also counts as handling the curve
+    if not re.search(r"corner-shape|cornerShape|borderCurve", text):
+        hits = []
+        for rx in (RE_RADIUS_CSS, RE_RADIUS_JS):
+            for m in rx.finditer(text):
+                if 12 <= float(next(g for g in m.groups() if g)) <= 200:
+                    hits.append(m.start())
+        for line in sorted({c.line_of(off) for off in hits})[:3]:
+            c.add("WB015", line)
 
     if is_script:
         return

@@ -18,7 +18,7 @@ review screenshots, mockups and UI code.
 | `apple-design/scripts/hig.py` | Reads the live HIG: `get`, `search`, `index`, `changes --since`, `dump` |
 | `apple-design/scripts/apple_api.py` | Checks API names against Apple's docs: `check <name>`, `search`, `info <path>` (availability) |
 | `apple-design/scripts/contrast.py` | Contrast checker with Apple's system colours built in |
-| `apple-design/scripts/audit.py` | Static HIG lint for Swift and web code (30 rules) |
+| `apple-design/scripts/audit.py` | Static HIG lint for Swift and web code (34 rules) |
 | `apple-design/assets/` | `apple-tokens.css` (web design tokens) and `reference.html` (a living reference page) |
 | `apple-design/evals/` | 3 test cases (prompts + assertions) |
 | `apple-design-workspace/` | First eval run, grading and a static review page |

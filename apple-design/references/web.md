@@ -83,7 +83,7 @@ Concepts, exact values and Dark Mode rules: see `color.md`. Web specifics:
 - **One accent.** `--tint` drives interactive elements only; status colours (green/red/orange) mean status only. Avoid accent-coloured labels on glass over colourful content; prefer monochrome labels there. `[buttons]` `[color]`
 - **Dark mode is its own palette**, not inverted light: elevated surfaces get lighter (`--background` → `--secondary-background` → `--tertiary-background`), shadows nearly vanish, separators are translucent. Test both. `[dark-mode]`
 - **Increased contrast:** respond to `prefers-contrast: more` (done in the tokens: IC colour column, stronger separators, solid instead of glass). **Forced colours:** add `@media (forced-colors: active)` rules: system colours, visible borders on controls, keep focus outlines (done for glass in the tokens). `[accessibility]` `[judgment]`
-- **Verify with** `python3 scripts/contrast.py <fg> <bg>`; run `python3 scripts/audit.py <path>` for web findings (WB001–WB014).
+- **Verify with** `python3 scripts/contrast.py <fg> <bg>`; run `python3 scripts/audit.py <path>` for web findings (WB001–WB015).
 
 ## 4. Materials and glass on the web
 
