@@ -26,7 +26,7 @@ h1,h2,h3,p{margin:0}
   z-index:10;display:flex;justify-content:space-around;padding:var(--space-1);max-width:30rem;margin-inline:auto;--glass-radius:var(--radius-capsule)}
 .tab,.side-item{display:flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);border:0;background:none;text-decoration:none;color:var(--label);cursor:pointer}
 .tab{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px;border-radius:var(--radius-capsule);color:var(--secondary-label);font-size:var(--text-caption2-size);line-height:1.1;font-weight:500}
-.tab[aria-current=page]{color:var(--tint-text);background:var(--fill)}
+.tab[aria-current=page]{color:var(--tint-text);background:var(--glass-selected)} /* recessed fill, concentric capsule: not a second glass layer */
 @media (min-width:820px){
   .app{grid-template-columns:276px minmax(0,1fr)}
   .tabbar{display:none}
@@ -34,8 +34,8 @@ h1,h2,h3,p{margin:0}
   /* Liquid Glass era: the sidebar floats inset in the functional layer (HIG sidebars); content scrolls beside it. */
   .sidebar{display:flex;flex-direction:column;gap:var(--space-1);position:sticky;top:var(--space-3);
     height:calc(100dvh - 2 * var(--space-3));margin:var(--space-3) 0 var(--space-3) var(--space-3);
-    padding:var(--space-4) var(--space-3);--glass-radius:var(--radius-xl);--glass-blur:30px}
-  .side-item{padding:0 var(--space-3);border-radius:var(--radius-md);font-size:var(--text-body-size)}
+    padding:var(--space-4) var(--space-3);--r:var(--radius-xl);--glass-blur:30px}
+  .side-item{padding:0 var(--space-3);--r:calc(var(--radius-xl) - var(--space-3));font-size:var(--text-body-size)} /* concentric with the sidebar: 28 - 12 */
   .side-item[aria-current=page]{background:var(--fill);font-weight:600}
   .side-item .icon{color:var(--tint)}
 }
@@ -68,14 +68,14 @@ section{margin-block:var(--space-7)}
 .btn-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 
 /* ---- Inset-grouped list: one surface, hairlines, no per-row cards ---- */
-.list{list-style:none;margin:0;padding:0;background:var(--secondary-grouped-background);border-radius:var(--radius-md);overflow:hidden}
+.list{list-style:none;margin:0;padding:0;background:var(--secondary-grouped-background);--r:var(--radius-lg);overflow:hidden}
 .row{position:relative;display:flex;align-items:center;gap:var(--space-3);min-height:var(--target-min);padding:var(--space-2) var(--space-4);
   width:100%;border:0;background:none;text-align:start;color:var(--label);text-decoration:none;cursor:pointer}
 .list>li:not(:last-child)>.row::after{content:"";position:absolute;inset:auto 0 0 56px;height:1px;background:var(--separator);transform:scaleY(.5);transform-origin:bottom}
 .row .label{flex:1;min-width:0}
 .row .value{color:var(--secondary-label)}
 .row .chev{width:.9rem;height:.9rem;stroke-width:2.25;color:var(--tertiary-label)}
-.tile{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--system-gray);color:#fff;flex:none}
+.tile{display:grid;place-items:center;width:30px;height:30px;--r:7px;background:var(--system-gray);color:#fff;flex:none}
 .tile .icon{width:1.1rem;height:1.1rem}
 @media (hover:hover) and (pointer:fine){a.row:hover,button.row:hover{background:var(--tertiary-fill)}}
 .switch{position:relative;flex:none;width:51px;height:31px;padding:0;border:0;border-radius:var(--radius-capsule);background:var(--secondary-fill);cursor:pointer;
@@ -105,25 +105,25 @@ dialog{border:0;padding:0;color:var(--label);background:var(--secondary-grouped-
 dialog::backdrop{background:rgba(0,0,0,.4)}
 dialog[open]{animation:pop var(--duration-base) var(--ease-spring-smooth)}
 @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
-.sheet{width:min(36rem,100%);margin:auto auto 0;border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:var(--space-2) var(--space-5) calc(var(--space-6) + var(--safe-bottom))}
-@media (min-width:820px){.sheet{margin:auto;border-radius:var(--radius-xl);padding-bottom:var(--space-6)}}
+.sheet{width:min(36rem,100%);margin:auto auto 0;--r:var(--radius-2xl);border-radius:var(--r) var(--r) 0 0;padding:var(--space-2) var(--space-5) calc(var(--space-6) + var(--safe-bottom))}
+@media (min-width:820px){.sheet{margin:auto;border-radius:var(--r);padding-bottom:var(--space-6)}}
 .grabber{width:36px;height:5px;margin:0 auto var(--space-4);border-radius:var(--radius-capsule);background:var(--system-gray3)}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)}
-.alert{width:min(17.5rem,calc(100% - 2*var(--space-6)));border-radius:var(--radius-lg);padding:var(--space-5);text-align:center}
+.alert{width:min(17.5rem,calc(100% - 2*var(--space-6)));--r:var(--radius-xl);padding:var(--space-5);text-align:center}
 .alert p{margin-top:var(--space-1);color:var(--secondary-label)}
 .alert .btn-row{flex-direction:column;margin-top:var(--space-5)}
 .alert .btn{width:100%}
 
 /* ---- Empty state, specimens, swatches ---- */
-.empty{display:grid;justify-items:center;gap:var(--space-3);padding:var(--space-9) var(--space-5);text-align:center;background:var(--secondary-grouped-background);border-radius:var(--radius-md)}
+.empty{display:grid;justify-items:center;gap:var(--space-3);padding:var(--space-9) var(--space-5);text-align:center;background:var(--secondary-grouped-background);--r:var(--radius-lg)}
 .empty > .icon{width:3rem;height:3rem;color:var(--tertiary-label);stroke-width:1.25}
 .btn .icon{width:1.2em;height:1.2em;stroke-width:2}
 .empty p{max-width:24rem;color:var(--secondary-label)}
-.specimen{display:grid;gap:var(--space-3);padding:var(--space-4);background:var(--secondary-grouped-background);border-radius:var(--radius-md)}
+.specimen{display:grid;gap:var(--space-3);padding:var(--space-4);background:var(--secondary-grouped-background);--r:var(--radius-lg)}
 .spec-row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
 .spec-row .meta{font:var(--text-caption1-size)/1 var(--font-mono);color:var(--secondary-label)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:var(--space-3)}
-.swatch{overflow:hidden;border-radius:var(--radius-md);background:var(--secondary-grouped-background);font-size:var(--text-footnote-size)}
+.swatch{overflow:hidden;--r:var(--radius-md);background:var(--secondary-grouped-background);font-size:var(--text-footnote-size)}
 .swatch i{display:block;height:44px}
 .swatch span{display:block;padding:var(--space-2) var(--space-3);line-height:1.3}
 .contrast{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
@@ -132,15 +132,47 @@ dialog[open]{animation:pop var(--duration-base) var(--ease-spring-smooth)}
 .demo-link-ok{color:var(--tint-text)}
 
 /* ---- Materials and glass over colourful media (the only place glass belongs besides bars) ---- */
-.stage{position:relative;overflow:hidden;min-height:15rem;padding:var(--space-5);border-radius:var(--radius-lg);display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:flex-start;align-content:flex-start;
+.stage{position:relative;overflow:hidden;min-height:15rem;padding:var(--space-5);--r:var(--radius-xl);display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:flex-start;align-content:flex-start;
   background:radial-gradient(circle at 18% 25%,#ffd60a 0 14%,transparent 15%),radial-gradient(circle at 80% 30%,#ff375f 0 18%,transparent 19%),radial-gradient(circle at 55% 85%,#30d158 0 20%,transparent 21%),
   linear-gradient(135deg,#0a84ff,#bf5af2 55%,#ff9f0a)}
 .stage.bright{background:radial-gradient(circle at 25% 30%,#fff 0 22%,transparent 23%),radial-gradient(circle at 75% 70%,#ffe08a 0 25%,transparent 26%),linear-gradient(135deg,#f5f5f7,#fff3c4)}
 .stage .pill{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--target-min);padding:0 var(--space-5);font-weight:600}
 .stage .clear-label{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .stage-label{margin:var(--space-5) var(--space-4) var(--space-2)}
-.material-demo{flex:1 1 9rem;padding:var(--space-4);border-radius:var(--radius-md);font-size:var(--text-footnote-size)}
+.material-demo{flex:1 1 9rem;padding:var(--space-4);--r:calc(var(--radius-xl) - var(--space-5));font-size:var(--text-footnote-size)}
 .theme-bar{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+
+/* ---- Continuous corners for every rounded rectangle (capsules stay round). Each component sets --r to its
+   Apple-equivalent radius; the shared rule applies Apple's curve where corner-shape exists (apple-tokens.css §7). ---- */
+.list,.empty,.specimen,.swatch,.stage,.material-demo,.alert,.tile,.sidebar,.side-item,.cmp,.scene,.sheet{border-radius:var(--r)}
+@supports (corner-shape:superellipse(2)){
+  .list,.empty,.specimen,.swatch,.stage,.material-demo,.alert,.tile,.sidebar,.side-item,.scene,.cmp-continuous{
+    border-radius:calc(var(--r) * var(--squircle-scale));corner-shape:superellipse(var(--squircle-k))}
+  .sheet{border-radius:calc(var(--r) * var(--squircle-scale)) calc(var(--r) * var(--squircle-scale)) 0 0;corner-shape:superellipse(var(--squircle-k))}
+}
+@media (min-width:820px){@supports (corner-shape:superellipse(2)){.sheet{border-radius:calc(var(--r) * var(--squircle-scale))}}}
+
+/* ---- Shape & surfaces specimen: panel > lit cards > capsule tags, with floating glass controls ---- */
+.cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.cmp{--r:40px;display:grid;place-items:end start;aspect-ratio:1.4;padding:var(--space-3);background:var(--system-yellow);color:#000;font-size:var(--text-footnote-size);font-weight:600}
+.scene{position:relative;padding:var(--space-4) var(--space-4) 88px;--r:var(--radius-2xl);background-color:var(--grouped-background);overflow:hidden;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 47px,var(--separator) 47px 48px)}
+.scene-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
+.panel.demo{--pad:12px;--r:var(--radius-2xl);padding:var(--pad);display:grid;gap:8px;border-radius:var(--r)}
+.panel.demo .entry{--radius-container:var(--radius-2xl);--inset:var(--pad);display:flex;align-items:center;gap:var(--space-3);
+  min-height:var(--target-min);padding:var(--space-3) var(--space-4);text-decoration:none}
+.entry .dot{width:12px;height:12px;border-radius:50%;background:var(--lit-tint);flex:none}
+.entry .what{flex:1;min-width:0;display:grid;gap:2px}
+.entry .dose{display:flex;align-items:center;gap:var(--space-2);color:var(--secondary-label)}
+.entry .chev{width:1rem;height:1rem;stroke-width:2.25;color:var(--secondary-label)}
+.panel.demo .more{justify-self:end;display:flex;align-items:center;gap:var(--space-1);min-height:var(--target-min);padding:0 var(--space-2);color:var(--secondary-label);text-decoration:none}
+@supports (corner-shape:superellipse(2)){.panel.demo{border-radius:calc(var(--r) * var(--squircle-scale));corner-shape:superellipse(var(--squircle-k))}}
+.accessory{position:absolute;inset:auto var(--space-4) var(--space-4);display:flex;align-items:center;gap:var(--space-3)}
+.glass-btn{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;cursor:pointer;color:var(--label)}
+.accessory .bar{min-height:52px}
+.accessory .bar{flex:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:0 var(--space-2) 0 var(--space-5);font-weight:600}
+.accessory .bar .icon-btn{color:var(--system-pink)}
+.group-demo{display:flex;padding:2px}
 @media (prefers-reduced-motion:reduce){.btn,.switch,.switch::before{transition:none}.btn:active{transform:none}dialog[open]{animation:none}}
 </style>
 </head>
@@ -167,6 +199,7 @@ dialog[open]{animation:pop var(--duration-base) var(--ease-spring-smooth)}
     <a class="side-item" href="#settings" aria-current="page"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
     <a class="side-item" href="#controls"><svg class="icon"><use href="#i-list"/></svg>Controls</a>
     <a class="side-item" href="#type"><svg class="icon"><use href="#i-search"/></svg>Type &amp; colour</a>
+    <a class="side-item" href="#shape"><svg class="icon"><use href="#i-list"/></svg>Shape &amp; surfaces</a>
     <a class="side-item" href="#glass"><svg class="icon"><use href="#i-moon"/></svg>Materials &amp; glass</a>
   </nav>
 
@@ -269,6 +302,41 @@ dialog[open]{animation:pop var(--duration-base) var(--ease-spring-smooth)}
         </div>
       </section>
 
+      <section id="shape" aria-labelledby="h-shape">
+        <h2 class="section-title" id="h-shape">CORNERS: CIRCULAR ARC VS CONTINUOUS</h2>
+        <div class="cmp-row">
+          <div class="cmp">border-radius only (quarter circle)</div>
+          <div class="cmp cmp-continuous">Apple continuous (superellipse 1.38 × 1.24)</div>
+        </div>
+        <p class="text-footnote footer-note">Same Apple-equivalent radius. The continuous corner starts earlier and has no visible kink where curve meets edge. Browsers without corner-shape show two identical round corners.</p>
+
+        <h2 class="section-title stage-label" id="h-surfaces">PANEL › LIT CARDS › TAGS, WITH FLOATING GLASS</h2>
+        <div class="scene">
+          <div class="scene-head">
+            <h3 class="text-headline">Journal</h3>
+            <div class="glass group-demo" role="group" aria-label="Journal actions">
+              <button class="icon-btn" aria-label="Filter"><svg class="icon"><use href="#i-list"/></svg></button>
+              <button class="icon-btn" aria-label="More"><svg class="icon"><use href="#i-gear"/></svg></button>
+            </div>
+          </div>
+          <div class="panel demo">
+            <a class="entry surface-lit concentric" href="#shape" style="--lit-tint:var(--system-teal)"><span class="dot" aria-hidden="true"></span>
+              <span class="what"><span class="text-headline">Morning walk</span><span class="dose text-subhead">25 min <span class="tag">outdoor</span></span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+            <a class="entry surface-lit concentric" href="#shape" style="--lit-tint:var(--system-orange)"><span class="dot" aria-hidden="true"></span>
+              <span class="what"><span class="text-headline">Espresso</span><span class="dose text-subhead">1 cup <span class="tag">oral</span></span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+            <a class="more text-subhead" href="#shape">Session<svg class="icon" style="width:1rem;height:1rem" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          </div>
+          <div class="accessory">
+            <button class="glass glass-btn" aria-label="Library"><svg class="icon"><use href="#i-tray"/></svg></button>
+            <div class="glass bar"><span>Espresso</span><button class="icon-btn" aria-label="Add entry"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+            <button class="glass glass-btn" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+          </div>
+        </div>
+        <p class="text-footnote footer-note">Cards are content: opaque, faintly tinted fills with a lit edge, concentric with the panel (r = 38 − 12). Only the floating controls are glass: circles for single icons, a capsule for the group and the accessory bar. Tags are recessed capsules, not glass on glass.</p>
+      </section>
+
       <section id="glass" aria-labelledby="h-glass">
         <h2 class="section-title" id="h-glass">MATERIALS (content layer) OVER MEDIA</h2>
         <div class="stage" role="img" aria-label="Colourful gradient used as backdrop">
@@ -298,6 +366,7 @@ dialog[open]{animation:pop var(--duration-base) var(--ease-spring-smooth)}
     <a class="tab" href="#settings" aria-current="page"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
     <a class="tab" href="#controls"><svg class="icon"><use href="#i-list"/></svg>Controls</a>
     <a class="tab" href="#type"><svg class="icon"><use href="#i-home"/></svg>Type</a>
+    <a class="tab" href="#shape"><svg class="icon"><use href="#i-list"/></svg>Shape</a>
     <a class="tab" href="#glass"><svg class="icon"><use href="#i-moon"/></svg>Glass</a>
   </nav>
 </div>

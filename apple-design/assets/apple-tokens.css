@@ -167,21 +167,45 @@
 /* ============ 6. Glass: FUNCTIONAL layer ONLY (bars, tab bar, toolbar buttons, popovers, sheet chrome) ============
    CSS cannot reproduce Liquid Glass lensing (refraction, specular response to motion). This is an approximation
    for small floating controls. Never on cards, list rows, content panels or page backgrounds [HIG materials].
-   Keep few blurred layers on screen and keep them small (each backdrop-filter is a GPU cost) [judgment]. */
+   Keep few blurred layers on screen and keep them small (each backdrop-filter is a GPU cost) [judgment].
+   What makes it read as Apple glass rather than "frosted panel" [judgment, measured from iOS 26 screenshots]:
+   - a LIT EDGE, not a uniform border: a 1 px rim that is bright along the top and bottom edges and fades to almost
+     nothing on the sides, plus a faint inner sheen just inside those edges (::before ring, below);
+   - a dark hairline just outside the shape in dark mode, and a soft, wide, low drop shadow;
+   - a fill that is mostly the backdrop: in dark mode the bar reads as #1B1B1B over black, not as white frost;
+   - capsules for standalone controls and groups, circles for single icon buttons, continuous corners otherwise. */
 :root {
-  --glass-bg: light-dark(rgba(255,255,255,.58), rgba(44,44,46,.55));
+  --glass-bg: light-dark(rgba(250,250,252,.62), rgba(44,44,46,.62));
   --glass-clear-bg: light-dark(rgba(255,255,255,.14), rgba(255,255,255,.08));
-  --glass-rim: light-dark(rgba(255,255,255,.7), rgba(255,255,255,.22));
-  --glass-shadow: 0 6px 24px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.10);
+  --glass-rim-hi: light-dark(rgba(255,255,255,.95), rgba(255,255,255,.30)); /* lit top and bottom edges */
+  --glass-rim-lo: light-dark(rgba(255,255,255,.30), rgba(255,255,255,.04)); /* sides: nearly invisible */
+  --glass-sheen: light-dark(rgba(255,255,255,.45), rgba(255,255,255,.05));  /* inner light just inside the lit edges */
+  --glass-edge: light-dark(rgba(0,0,0,.06), rgba(0,0,0,.65));               /* hairline outside the shape */
+  --glass-shadow-color: light-dark(rgba(0,0,0,.12), rgba(0,0,0,.45));
+  --glass-shadow: 0 0 0 .5px var(--glass-edge), 0 8px 28px var(--glass-shadow-color), 0 1px 3px var(--glass-shadow-color);
   --glass-dim: rgba(0,0,0,.35); /* [HIG materials] 35% dark dimming layer for bright content behind clear glass */
+  --glass-selected: light-dark(rgba(0,0,0,.07), rgba(0,0,0,.55)); /* recessed selection inside a glass group (fill, not glass) */
 }
 .glass, .glass-clear {
   position: relative; color: var(--label); border-radius: var(--glass-radius, var(--radius-capsule));
   -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%); backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
-  background: var(--glass-bg);
-  box-shadow: inset 0 0 0 .5px var(--glass-rim), inset 0 1px 0 var(--glass-rim), var(--glass-shadow);
+  background: linear-gradient(var(--glass-sheen), transparent 32%, transparent 70%, var(--glass-sheen)) padding-box, var(--glass-bg);
+  box-shadow: var(--glass-shadow);
 }
 .glass-clear { --glass-blur: 6px; background: var(--glass-clear-bg); }
+/* The lit edge. A ring drawn with a mask so it inherits border-radius AND corner-shape (border-image ignores radius,
+   and box-shadow only scales the corner-shape path instead of following it). */
+.glass::before, .glass-clear::before, .surface-lit::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-radius: inherit; corner-shape: inherit; padding: var(--rim-width, 1px);
+  background: linear-gradient(var(--rim-hi, var(--glass-rim-hi)), var(--rim-lo, var(--glass-rim-lo)) 30%,
+    var(--rim-lo, var(--glass-rim-lo)) 70%, var(--rim-hi, var(--glass-rim-hi)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* A selected item inside a glass group (T3-style tab bar, segmented choice) is a recessed fill concentric with the
+   group, not a second glass layer [talk: Meet Liquid Glass, 2025: no glass on glass; use fills on top]. */
+.glass-selected { background: var(--glass-selected); border-radius: var(--radius-capsule); }
 /* Clear glass only over visually rich media; add .glass-dim to the media wrapper when the media is bright. */
 .glass-dim { position: relative; isolation: isolate; }
 .glass-dim::before { content: ""; position: absolute; inset: 0; background: var(--glass-dim); pointer-events: none; z-index: 0; border-radius: inherit; }
@@ -197,22 +221,87 @@
 @media (prefers-contrast: more) {
   .glass, .glass-clear, .material-regular, .material-thick, .material-thin, .material-ultrathin {
     -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--background); box-shadow: none; border: 1px solid var(--separator); }
+  .glass::before, .glass-clear::before, .surface-lit::before { display: none; }
 }
 @media (forced-colors: active) {
   .glass, .glass-clear, .material-regular, .material-thick, .material-thin, .material-ultrathin {
     -webkit-backdrop-filter: none; backdrop-filter: none; background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+  .glass::before, .glass-clear::before, .surface-lit::before { display: none; }
 }
 
-/* ============ 7. Shape ============ */
+/* ============ 6b. Lit surfaces: CONTENT layer cards that look "glassy" without being glass ============
+   The look of Piru's journal entries (a medication tracker praised for its iOS 26 design): an opaque fill, faintly
+   tinted with the item's colour, on a panel; the same lit edge as glass (bright top and bottom, dark sides);
+   continuous corners nested inside the panel; recessed capsule tags inside. No backdrop-filter: these sit in the
+   content layer and scroll, so they must not be Liquid Glass [HIG materials]. Fills and vibrancy on a surface are
+   allowed [talk: Meet Liquid Glass, 2025]. Values [judgment, sampled: card #2B241E / #1E2728 on panel #222]. */
 :root {
-  --radius-capsule: 999px;
-  --radius-container: 26px; /* set on a parent whose corners the child must follow */
-  --inset: 8px;             /* the child's distance from the parent edge */
-  --radius-min: 6px;        /* [judgment] floor so tiny insets never go square */
-  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 26px; /* [judgment] named container radii: chip, grouped list, card/popover, sheet */
+  --panel: light-dark(#FFFFFF, #222224);                    /* the large rounded container the cards sit in */
+  --lit-base: light-dark(#FFFFFF, #1C1C1E);
+  --lit-sheen: light-dark(rgba(255,255,255,.6), rgba(255,255,255,.035));
+  --lit-rim-hi: light-dark(rgba(255,255,255,1), rgba(255,255,255,.26));
+  --lit-rim-lo: light-dark(rgba(255,255,255,.4), rgba(255,255,255,.03));
+  --lit-edge: light-dark(rgba(0,0,0,.08), rgba(0,0,0,.7));
 }
-/* Concentric corners: inner radius = outer radius - inset (concentric shapes, see references/liquid-glass.md). */
-.concentric { border-radius: max(var(--radius-min, 6px), calc(var(--radius-container) - var(--inset))); }
+:root { --lit-tint-amount: 8%; } /* light-dark() takes only colours, so the percentage switches per scheme here */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --lit-tint-amount: 6%; } }
+:root[data-theme="light"] { --lit-tint-amount: 6%; }
+.panel { background: var(--panel); }
+.surface-lit {
+  --rim-hi: var(--lit-rim-hi); --rim-lo: var(--lit-rim-lo);
+  position: relative; color: var(--label);
+  background: linear-gradient(var(--lit-sheen), transparent 40%),
+    color-mix(in srgb, var(--lit-tint, var(--lit-base)) var(--lit-tint-amount), var(--lit-base));
+  box-shadow: 0 0 0 .5px var(--lit-edge);
+}
+.surface-lit > * { position: relative; z-index: 1; }
+/* Recessed capsule tag ("oral", "Beta", "3 new"): a tint at low alpha + tinted text. Text colour must pass 4.5:1. */
+.tag {
+  display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 .625rem; border-radius: var(--radius-capsule);
+  background: color-mix(in srgb, var(--tag-tint, var(--tint)) 18%, transparent); color: var(--tag-text, var(--tint-text));
+  font-size: var(--text-subhead-size); font-weight: 600;
+}
+
+/* ============ 7. Shape: continuous corners, capsules, concentricity (references/shape.md) ============
+   Apple's rounded rectangles use CONTINUOUS corners (the "squircle"): curvature ramps up from the straight edge
+   instead of jumping to a circle, so the corner starts earlier and looks softer [apple-docs RoundedCornerStyle
+   .continuous; HIG app-icons: icon corners "precisely match the curvature of other rounded interface elements"].
+   CSS border-radius draws quarter circles. corner-shape (CSS Borders 4) fixes that where supported: Chrome/Edge 139+,
+   Firefox 164+, Safari 27.3+ per caniuse (Dec 2026); others fall back to plain round corners at the same size.
+
+   Matching Apple's curve [judgment, measured]: the continuous corner with radius r is matched by
+   superellipse(1.38) with border-radius 1.24 x r (max deviation 0.4 % of r, vs 1.25 % for a plain circle).
+   The `squircle` keyword (= superellipse(2)) at the SAME radius is off by 19 % of r: corners look too square.
+   Method and script: tools/fit_corner_shape.py. Always write radii as Apple-equivalent values (--r); the scale is
+   applied only inside @supports, so fallback browsers get the right size with round corners.
+
+   Rules: capsules (radius = half the height) stay round, never superellipse. Nested shapes are concentric:
+   inner r = outer r - inset, computed BEFORE scaling. If 1.24 x r exceeds half the shorter side the browser clamps
+   it into a pill: use a capsule instead. */
+:root {
+  --squircle-k: 1.38;
+  --squircle-scale: 1.24;
+  --radius-capsule: 999px;
+  --radius-xs: 6px;    /* small tiles inside rows (30 px icon tile ~ 7 px) */
+  --radius-sm: 10px;   /* text fields in vertical forms, keys, small badges that are not capsules */
+  --radius-md: 14px;   /* compact cards, menu items, sidebar selection */
+  --radius-lg: 20px;   /* cards, inset-grouped lists, popovers */
+  --radius-xl: 28px;   /* tiles and panels (Shortcuts tile ~ 28 pt), sidebars, alerts */
+  --radius-2xl: 38px;  /* sheets and large panels near the screen edge */
+  --radius-container: 28px; /* set on a parent whose corners the child must follow */
+  --inset: 8px;             /* the child's distance from the parent edge */
+  --radius-min: 6px;        /* floor so tiny insets never go square */
+}
+/* Rounded rectangle with Apple's continuous corner. Set --r to the Apple-equivalent radius. */
+.squircle { border-radius: var(--r, var(--radius-lg)); }
+/* Concentric child: r = parent r - inset (concentric shapes, liquid-glass.md, shape.md). */
+.concentric { --r: max(var(--radius-min), calc(var(--radius-container) - var(--inset))); border-radius: var(--r); }
+@supports (corner-shape: superellipse(2)) {
+  .squircle, .concentric {
+    border-radius: calc(var(--r, var(--radius-lg)) * var(--squircle-scale));
+    corner-shape: superellipse(var(--squircle-k));
+  }
+}
 
 /* ============ 8. Spacing, targets, margins, safe areas ============ */
 :root {
